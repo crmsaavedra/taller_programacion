@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Básico de Programación Competitiva en Python</title>
+    <!-- Fuentes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --secondary: #ec4899;
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* ── ANIMACIONES DE FONDO Y FIGURAS ── */
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                linear-gradient(rgba(139, 92, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+            transform: perspective(600px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+            animation: gridMove 15s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 40px; }
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.35;
+            animation: float 12s ease-in-out infinite alternate;
+        }
+
+        .orb-1 { width: 350px; height: 350px; background: var(--primary); top: 5%; left: 5%; }
+        .orb-2 { width: 450px; height: 450px; background: var(--secondary); bottom: -10%; right: -5%; animation-delay: -5s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -60px) scale(1.15); }
+        }
+
+        .code-container {
+            position: absolute;
+            top: 40px;
+            right: 50px;
+            opacity: 0.15;
+            z-index: -1;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 24px;
+            color: var(--primary);
+            animation: float 10s ease-in-out infinite alternate;
+        }
+
+        /* ── HERO SECTION ── */
+        header {
+            text-align: center;
+            padding: 80px 20px 50px;
+            position: relative;
+        }
+
+        .logo-container {
+            display: inline-block;
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .floating-bot {
+            font-size: 80px;
+            color: var(--primary);
+            animation: bobbing 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.6));
+        }
+
+        @keyframes bobbing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-size: 52px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        h1 span {
+            color: var(--secondary);
+            -webkit-text-fill-color: var(--secondary);
+        }
+
+        p.subtitle {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* ── DASHBOARD GRID ── */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 20px 100px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 35px 30px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            transform: skewX(-20deg);
+            transition: 0.6s;
+        }
+
+        .card:hover::before {
+            left: 150%;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.25);
+        }
+
+        .card-icon {
+            font-size: 44px;
+            margin-bottom: 24px;
+            color: var(--primary);
+            transition: 0.4s;
+        }
+
+        .card:hover .card-icon {
+            color: var(--secondary);
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .card h2 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .card-arrow {
+            margin-top: 25px;
+            align-self: flex-end;
+            color: var(--primary);
+            font-size: 22px;
+            transition: 0.3s;
+            background: rgba(139, 92, 246, 0.1);
+            width: 40px; height: 40px;
+            display: flex; justify-content: center; align-items: center;
+            border-radius: 50%;
+        }
+
+        .card:hover .card-arrow {
+            transform: translateX(8px);
+            color: #fff;
+            background: var(--secondary);
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+        }
+
+        .card.featured {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            align-items: center;
+            gap: 40px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(139, 92, 246, 0.15));
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            padding: 40px;
+        }
+
+        .card.featured .card-icon {
+            font-size: 90px;
+            margin-bottom: 0;
+            filter: drop-shadow(0 0 15px rgba(139, 92, 246, 0.4));
+        }
+
+        .card.featured h2 {
+            font-size: 32px;
+            color: #fff;
+        }
+
+        .card.featured p {
+            font-size: 17px;
+        }
+
+        .card.multi-link {
+            cursor: pointer;
+        }
+
+        .sub-links {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, margin-top 0.5s ease, opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+        }
+
+        .card.expanded .sub-links {
+            max-height: 500px;
+            margin-top: 20px;
+            opacity: 1;
+        }
+
+        .card.expanded .card-arrow {
+            transform: rotate(180deg);
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+        }
+
+        .sub-links a {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .sub-links a:hover {
+            background: rgba(139, 92, 246, 0.3);
+            border-left: 3px solid var(--secondary);
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 40px !important;
+            }
+            .card.featured {
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+            .card.featured .card-arrow {
+                align-self: center;
+                transform: translateX(0) !important;
+            }
+            .card:hover .card.featured .card-arrow {
+                transform: translateY(8px) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="code-container">
+        &lt;?python<br>
+        import sys<br>
+        def solve():<br>
+        &nbsp;&nbsp;pass<br>
+        ?&gt;
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <i class="fa-brands fa-python floating-bot"></i>
+        </div>
+        <h1>Taller Básico de <span>Programación Competitiva</span></h1>
+        <p class="subtitle">Material Pedagógico | Lógica, Algoritmos y Hackathones en Python</p>
+    </header>
+
+    <main class="dashboard">
+        
+        <a href="presentacion.html" class="card featured">
+            <i class="fa-solid fa-person-chalkboard card-icon"></i>
+            <div>
+                <h2>Presentación Interactiva</h2>
+                <p>Diapositivas de apoyo para presentar la teoría, estructuras de datos y problemas algorítmicos semanales a los estudiantes.</p>
+            </div>
+            <div class="card-arrow"><i class="fa-solid fa-play"></i></div>
+        </a>
+
+        <a href="instructivo.html" class="card">
+            <i class="fa-solid fa-book-journal-whills card-icon"></i>
+            <h2>Manual Técnico Extenso</h2>
+            <p>Manual completo para el alumno con la sintaxis de Python, técnicas de resolución de problemas, y preparación para competencias.</p>
+            <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+        <a href="cronograma/Cronograma_Taller.html" class="card">
+            <i class="fa-solid fa-calendar-days card-icon"></i>
+            <h2>Cronograma Oficial</h2>
+            <p>Planificación detallada de las 8 sesiones, incluyendo módulos teóricos, resolución en vivo y simulaciones de competencias.</p>
+            <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+        <div class="card multi-link" onclick="this.classList.toggle('expanded')">
+            <i class="fa-solid fa-laptop-code card-icon"></i>
+            <h2>Pautas y Soluciones</h2>
+            <p>Código fuente de las soluciones esperadas para los profesores. Haz clic para ver el código de cada sesión.</p>
+            <div class="card-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+            <div class="sub-links" onclick="event.stopPropagation()">
+                <a href="pauta_taller/Pauta_Sesion_1.html"><i class="fa-solid fa-code"></i> Pauta Sesión 1: I/O y Variables</a>
+                <a href="pauta_taller/Pauta_Sesion_2.html"><i class="fa-solid fa-code"></i> Pauta Sesión 2: Condicionales</a>
+                <a href="pauta_taller/Pauta_Sesion_3.html"><i class="fa-solid fa-code"></i> Pauta Sesión 3: Ciclos</a>
+                <a href="pauta_taller/Pauta_Sesion_4.html"><i class="fa-solid fa-code"></i> Pauta Sesión 4: Listas y Strings</a>
+                <a href="pauta_taller/Pauta_Sesion_5.html"><i class="fa-solid fa-code"></i> Pauta Sesión 5: Diccionarios</a>
+                <a href="pauta_taller/Pauta_Sesion_6.html"><i class="fa-solid fa-code"></i> Pauta Sesión 6: Funciones</a>
+                <a href="pauta_taller/Pauta_Sesion_7.html"><i class="fa-solid fa-code"></i> Pauta Sesión 7: Algoritmos Base</a>
+                <a href="pauta_taller/Pauta_Sesion_8.html"><i class="fa-solid fa-code"></i> Pauta Sesión 8: Hackathon Final</a>
+            </div>
+        </div>
+
+        <div class="card multi-link" onclick="this.classList.toggle('expanded')">
+            <i class="fa-solid fa-trophy card-icon"></i>
+            <h2>Desafíos y Contextos</h2>
+            <p>Enunciados de los problemas utilizados. Basados en contextos reales y matemáticos, estilo Hackathon.</p>
+            <div class="card-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+            <div class="sub-links" onclick="event.stopPropagation()">
+                <a href="desafios/desafio1.html"><i class="fa-solid fa-puzzle-piece"></i> Desafío 1: Finanzas Básicas</a>
+                <a href="desafios/desafio2.html"><i class="fa-solid fa-puzzle-piece"></i> Desafío 2: Control de Tráfico</a>
+                <a href="desafios/desafio3.html"><i class="fa-solid fa-puzzle-piece"></i> Desafío 3: Criptografía Clásica</a>
+                <a href="desafios/desafio4.html"><i class="fa-solid fa-puzzle-piece"></i> Desafío 4: Análisis de Textos</a>
+                <a href="desafios/desafio5.html"><i class="fa-solid fa-puzzle-piece"></i> Desafío 5: Inventario Rápido</a>
+                <a href="desafios/desafio6.html"><i class="fa-solid fa-puzzle-piece"></i> Desafío 6: Rutas Óptimas</a>
+                <a href="desafios/desafio7.html"><i class="fa-solid fa-puzzle-piece"></i> Desafío 7: Búsqueda de Patrones</a>
+                <a href="desafios/desafio8.html"><i class="fa-solid fa-puzzle-piece"></i> Desafío 8: Competencia ICPC</a>
+            </div>
+        </div>
+
+        <a href="pdf/" class="card" onclick="alert('Recuerda generar los PDFs para entregar a los alumnos en clase.');">
+            <i class="fa-solid fa-file-pdf card-icon"></i>
+            <h2>Exportaciones PDF</h2>
+            <p>Carpeta con las versiones en PDF listas para imprimir o enviar.</p>
+            <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+    </main>
+
+</body>
+</html>

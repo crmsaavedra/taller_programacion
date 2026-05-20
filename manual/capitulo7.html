@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Cap 7: Funciones, Recursión y Memoización</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="estilos.css"></head><body>
+<div class="topbar"><a href="capitulo6.html"><i class="fa-solid fa-arrow-left"></i> Cap anterior</a><span class="title">Capítulo 7 de 9</span><a href="capitulo8.html">Siguiente <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="content">
+<h1><i class="fa-solid fa-infinity" style="color:var(--primary);"></i> Capítulo 7: Funciones, Recursión y Memoización</h1>
+<p style="font-size:18px;color:#64748b;">Sesión 6. def/return, parámetros, lambda, sort con key, recursión, caso base, factorial, fibonacci, el horror de O(2ⁿ), memoización manual y @lru_cache.</p>
+
+<h2>7.1 ¿Por qué funciones?</h2>
+<p>Las funciones te permiten empaquetar lógica reutilizable con un nombre. En vez de copiar y pegar código, lo llamas cuantas veces quieras. El principio DRY: <em>Don't Repeat Yourself</em>.</p>
+
+<h3>Estructura de una función</h3>
+<pre><code>def saludar(nombre):    # 'nombre' es el PARÁMETRO (variable interna)
+    print(f"Hola, {nombre}!")
+
+saludar("Neo")          # "Neo" es el ARGUMENTO (dato que envías)
+saludar("Morpheus")     # Reutilizamos la misma lógica</code></pre>
+
+<h3>return: devolver un resultado</h3>
+<p>Una función que solo imprime no es muy útil matemáticamente. Con <code>return</code>, la función <strong>devuelve</strong> un valor que puedes guardar en una variable o usar en expresiones.</p>
+<pre><code>def sumar(a, b):
+    return a + b    # Devuelve el resultado y TERMINA la función
+
+resultado = sumar(3, 5)    # resultado = 8
+print(resultado)
+
+# Puedes usar funciones dentro de expresiones:
+total = sumar(10, 20) * sumar(2, 3)  # 30 * 5 = 150
+
+# return termina la función inmediatamente:
+def primero_positivo(arr):
+    for num in arr:
+        if num > 0:
+            return num    # Sale de la función con este valor
+    return -1             # Si no encontró ninguno</code></pre>
+
+<div class="alert alert-info"><i class="fa-solid fa-gear"></i>
+<div><strong>Parámetro vs Argumento:</strong> <em>Parámetro</em> es la variable en la definición (<code>def sumar(a, b)</code>). <em>Argumento</em> es el valor que pasas al llamarla (<code>sumar(3, 5)</code>). Los parámetros son como moldes vacíos; los argumentos son el material que les inyectas.</div></div>
+
+<h3>Funciones con múltiples returns y valores por defecto</h3>
+<pre><code># Retornar múltiples valores (en realidad retorna una tupla)
+def dividir(a, b):
+    cociente = a // b
+    resto = a % b
+    return cociente, resto
+
+c, r = dividir(17, 5)  # c=3, r=2
+
+# Valores por defecto
+def potencia(base, exp=2):    # Si no pasas exp, usa 2
+    return base ** exp
+
+print(potencia(5))     # 25 (usa exp=2 por defecto)
+print(potencia(5, 3))  # 125</code></pre>
+
+<h2>7.2 Funciones Lambda (anónimas)</h2>
+<p>Funciones de una sola línea sin nombre. Ideales como regla de ordenamiento.</p>
+<pre><code># Función normal:
+def doble(x):
+    return x * 2
+
+# Equivalente lambda (una línea):
+doble = lambda x: x * 2
+
+print(doble(7))  # 14</code></pre>
+
+<h3>El poder real: sort() con key</h3>
+<pre><code># Ordenar tuplas por el SEGUNDO elemento (la nota)
+alumnos = [("Ana", 80), ("Luis", 95), ("Zoe", 90)]
+alumnos.sort(key=lambda x: x[1])
+# [('Ana', 80), ('Zoe', 90), ('Luis', 95)]
+
+# Orden descendente
+alumnos.sort(key=lambda x: x[1], reverse=True)
+# [('Luis', 95), ('Zoe', 90), ('Ana', 80)]
+
+# Múltiples criterios: primero por nota DESC, desempate por nombre ASC
+alumnos.sort(key=lambda x: (-x[1], x[0]))
+
+# Ordenar strings por su longitud
+palabras = ["javascript", "go", "python", "c"]
+palabras.sort(key=len)  # ['c', 'go', 'python', 'javascript']</code></pre>
+
+<h2>7.3 Recursión</h2>
+<p>Una función que se llama a sí misma para resolver un problema reduciéndolo a una versión más pequeña de sí mismo. Toda recursión necesita <strong>dos piezas obligatorias</strong>:</p>
+<ol>
+    <li><strong>Caso Base:</strong> La condición que detiene la recursión. Sin él, la función se llama infinitamente hasta que Python crashea con <code>RecursionError</code>.</li>
+    <li><strong>Caso Recursivo:</strong> La función llamándose a sí misma con un problema ligeramente más pequeño, acercándose al caso base.</li>
+</ol>
+
+<h3>Ejemplo fundamental: Factorial</h3>
+<pre><code>def factorial(n):
+    if n <= 1:                  # CASO BASE
+        return 1
+    return n * factorial(n - 1) # CASO RECURSIVO
+
+# Traza mental de factorial(5):
+# factorial(5) = 5 * factorial(4)
+#              = 5 * 4 * factorial(3)
+#              = 5 * 4 * 3 * factorial(2)
+#              = 5 * 4 * 3 * 2 * factorial(1)
+#              = 5 * 4 * 3 * 2 * 1
+#              = 120</code></pre>
+
+<h3>Ejemplo: Suma de dígitos</h3>
+<pre><code>def suma_digitos(n):
+    if n < 10:           # CASO BASE: un solo dígito
+        return n
+    return (n % 10) + suma_digitos(n // 10)
+
+print(suma_digitos(12345))  # 1+2+3+4+5 = 15</code></pre>
+
+<h2>7.4 El Monstruo O(2ⁿ): Fibonacci Naive</h2>
+<pre><code>def fib(n):
+    if n <= 1: return n
+    return fib(n-1) + fib(n-2)</code></pre>
+
+<p>Esto es matemáticamente correcto pero algorítmicamente desastroso. ¿Por qué? Porque recalcula los mismos valores miles de veces. Para calcular <code>fib(5)</code>, necesita <code>fib(4)</code> y <code>fib(3)</code>. Pero para calcular <code>fib(4)</code>, VUELVE a calcular <code>fib(3)</code> y <code>fib(2)</code>. El árbol de llamadas crece exponencialmente:</p>
+<ul>
+    <li><code>fib(30)</code>: ~1 millón de llamadas → tarda unos segundos</li>
+    <li><code>fib(40)</code>: ~100 millones de llamadas → tarda minutos</li>
+    <li><code>fib(50)</code>: ~12,500 millones de llamadas → tarda horas</li>
+    <li><code>fib(100)</code>: el universo se acabaría antes</li>
+</ul>
+
+<h2>7.5 Memoización: recordar lo calculado</h2>
+<p>La solución es simple pero brillante: si ya calculaste <code>fib(3)</code>, guárdalo en un diccionario. La próxima vez que alguien pida <code>fib(3)</code>, devuelves el resultado guardado en O(1) en vez de recalcularlo.</p>
+
+<h3>Memoización manual (con diccionario)</h3>
+<pre><code>memo = {}
+def fib(n):
+    if n in memo:          # ¿Ya lo calculé?
+        return memo[n]     # Sí → devuelvo al instante O(1)
+    if n <= 1:
+        return n
+    memo[n] = fib(n-1) + fib(n-2)  # Lo calculo Y lo guardo
+    return memo[n]
+
+print(fib(100))  # ¡Responde en microsegundos!
+# Complejidad: O(N) en vez de O(2ⁿ). Magia pura.</code></pre>
+
+<h3>El atajo: @lru_cache</h3>
+<p>Python hace la memoización automáticamente con el decorador <code>@lru_cache</code>:</p>
+<pre><code>from functools import lru_cache
+
+@lru_cache(maxsize=None)   # maxsize=None = caché ilimitada
+def fib(n):
+    if n <= 1: return n
+    return fib(n-1) + fib(n-2)
+
+print(fib(100))  # Instantáneo</code></pre>
+
+<div class="alert alert-danger"><i class="fa-solid fa-memory"></i>
+<div><strong>Límite del Stack de Python:</strong> Python limita la recursión a 1000 niveles por defecto. Si tu función se llama más de 1000 veces anidadas, crashea con <code>RecursionError</code>. Para problemas profundos:
+<pre><code>import sys
+sys.setrecursionlimit(200000)</code></pre></div></div>
+
+<h2>7.6 Ejemplo CP: Formas de subir escalones</h2>
+<p>Estás en el escalón 0 de una escalera de N escalones. En cada paso puedes subir 1 o 2 escalones. ¿De cuántas formas distintas puedes llegar al escalón N?</p>
+<pre><code>from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def formas(n):
+    if n == 0: return 1   # 1 forma de quedarse quieto
+    if n < 0:  return 0   # Imposible bajar del suelo
+    return formas(n-1) + formas(n-2)
+    # Puedo llegar al escalón N desde el N-1 (subiendo 1)
+    # o desde el N-2 (subiendo 2)
+
+print(formas(5))    # 8
+print(formas(10))   # 89
+print(formas(100))  # Número gigantesco, responde al instante</code></pre>
+
+<div class="nav-bottom">
+    <a href="capitulo6.html"><i class="fa-solid fa-arrow-left"></i> Cap 6</a>
+    <a href="capitulo8.html">Cap 8: Algoritmos <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</div></body></html>

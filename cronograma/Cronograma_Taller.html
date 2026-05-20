@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cronograma - Programación Competitiva en Python</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f1f5f9; color: #1e293b; margin: 0; padding: 40px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 50px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .header { text-align: center; border-bottom: 3px solid #8b5cf6; padding-bottom: 20px; margin-bottom: 40px; }
+        h1 { color: #1e293b; margin: 0; font-size: 28px; }
+        h3 { color: #64748b; margin-top: 5px; font-weight: 400; }
+        
+        .day-section { margin-bottom: 50px; }
+        .day-header { background: #1e293b; color: white; padding: 15px 25px; border-radius: 8px 8px 0 0; display: flex; justify-content: space-between; align-items: center; }
+        .day-header h2 { margin: 0; font-size: 20px; }
+        .day-header span { background: #ec4899; padding: 5px 12px; border-radius: 20px; font-size: 14px; font-weight: 600; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px 25px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        td:first-child { width: 150px; font-weight: 600; color: #8b5cf6; }
+        td:nth-child(2) { width: 100px; font-weight: 600; color: #64748b; }
+        tr:last-child td { border-bottom: none; }
+        
+        .break-row td { background-color: #fdf2f8; color: #db2777 !important; font-style: italic; }
+        .eval-row td { background-color: #f5f3ff; color: #6d28d9 !important; font-weight: 600; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            @page { size: A4; margin: 20mm; }
+            body { padding: 0; margin: 0; background-color: #ffffff; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            h2, h3, .day-header { page-break-after: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Cronograma Oficial de Sesiones</h1>
+            <h3>Taller Básico de Programación Competitiva en Python</h3>
+            <p style="color: #94a3b8; font-size: 14px;"><i class="fa-solid fa-clock"></i> Horario: 09:00 a 12:00 hrs (3 Horas por Sesión)</p>
+        </div>
+
+        <!-- SESION 1 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Sesión 1: Introducción, E/S y Matemáticas Base</h2>
+                <span>Semana 1</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:30</td><td>30 min</td><td>Presentación de la plataforma (Juez virtual), IDE y Python.</td></tr>
+                <tr><td>09:30 - 10:30</td><td>60 min</td><td>Teoría: Variables, Tipos de Datos (int, float, string) y Operadores Aritméticos.</td></tr>
+                <tr class="break-row"><td>10:30 - 10:45</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Descanso</td></tr>
+                <tr><td>10:45 - 11:30</td><td>45 min</td><td><strong>Desafío 1:</strong> Problemas de Finanzas y Geometría Básica.</td></tr>
+                <tr class="eval-row"><td>11:30 - 12:00</td><td>30 min</td><td><i class="fa-solid fa-code-compare"></i> Revisión de soluciones (Time Limit Exceeded vs Accepted).</td></tr>
+            </table>
+        </div>
+
+        <!-- SESION 2 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Sesión 2: Toma de Decisiones y Lógica Booleana</h2>
+                <span>Semana 2</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:15</td><td>15 min</td><td>Repaso rápido de E/S.</td></tr>
+                <tr><td>09:15 - 10:30</td><td>75 min</td><td>Teoría: Condicionales (if, elif, else), Operadores Lógicos (and, or, not).</td></tr>
+                <tr class="break-row"><td>10:30 - 10:45</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Descanso</td></tr>
+                <tr><td>10:45 - 11:45</td><td>60 min</td><td><strong>Desafío 2:</strong> Sistemas de Control de Tráfico y Simulador de Impuestos.</td></tr>
+                <tr class="eval-row"><td>11:45 - 12:00</td><td>15 min</td><td><i class="fa-solid fa-code-compare"></i> Análisis de Casos Borde (Edge Cases).</td></tr>
+            </table>
+        </div>
+
+        <!-- SESION 3 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Sesión 3: Ciclos y Fuerza Bruta Básica</h2>
+                <span>Semana 3</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:15</td><td>15 min</td><td>Calentamiento: Problema condicional rápido.</td></tr>
+                <tr><td>09:15 - 10:30</td><td>75 min</td><td>Teoría: Bucles For y While, control de flujo (break, continue), Sumatorias.</td></tr>
+                <tr class="break-row"><td>10:30 - 10:45</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Descanso</td></tr>
+                <tr><td>10:45 - 11:45</td><td>60 min</td><td><strong>Desafío 3:</strong> Criptografía Clásica (Cifrado César) y Sucesiones (Fibonacci).</td></tr>
+                <tr class="eval-row"><td>11:45 - 12:00</td><td>15 min</td><td><i class="fa-solid fa-code-compare"></i> Concepto de Complejidad Temporal (O(N) vs O(N^2)).</td></tr>
+            </table>
+        </div>
+
+        <!-- SESION 4 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Sesión 4: Listas, Arreglos y Strings</h2>
+                <span>Semana 4</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:15</td><td>15 min</td><td>Repaso de bucles anidados.</td></tr>
+                <tr><td>09:15 - 10:30</td><td>75 min</td><td>Teoría: Listas (append, pop, slices), Manipulación de Cadenas de Texto.</td></tr>
+                <tr class="break-row"><td>10:30 - 10:45</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Descanso</td></tr>
+                <tr><td>10:45 - 11:45</td><td>60 min</td><td><strong>Desafío 4:</strong> Análisis de Textos y Procesamiento de Datos Secuenciales.</td></tr>
+                <tr class="eval-row"><td>11:45 - 12:00</td><td>15 min</td><td><i class="fa-solid fa-code-compare"></i> Eficiencia en inserción y eliminación.</td></tr>
+            </table>
+        </div>
+
+        <!-- SESION 5 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Sesión 5: Diccionarios y Sets (Tablas Hash)</h2>
+                <span>Semana 5</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:15</td><td>15 min</td><td>El problema de buscar en listas (lento).</td></tr>
+                <tr><td>09:15 - 10:30</td><td>75 min</td><td>Teoría: Diccionarios (Mapas clave-valor), Sets, Frecuencias y Búsqueda O(1).</td></tr>
+                <tr class="break-row"><td>10:30 - 10:45</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Descanso</td></tr>
+                <tr><td>10:45 - 11:45</td><td>60 min</td><td><strong>Desafío 5:</strong> Inventario Rápido y Detección de Duplicados masivos.</td></tr>
+                <tr class="eval-row"><td>11:45 - 12:00</td><td>15 min</td><td><i class="fa-solid fa-code-compare"></i> Comparación de tiempos O(1) vs O(N).</td></tr>
+            </table>
+        </div>
+
+        <!-- SESION 6 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Sesión 6: Funciones, Modularidad y Recursión</h2>
+                <span>Semana 6</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:15</td><td>15 min</td><td>Código espagueti vs Código limpio.</td></tr>
+                <tr><td>09:15 - 10:30</td><td>75 min</td><td>Teoría: Funciones (def, return, argumentos), Alcance de variables, Recursión Básica.</td></tr>
+                <tr class="break-row"><td>10:30 - 10:45</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Descanso</td></tr>
+                <tr><td>10:45 - 11:45</td><td>60 min</td><td><strong>Desafío 6:</strong> Cálculo de Rutas (Teoría de grafos intuitiva/recursiva) y Fractales.</td></tr>
+                <tr class="eval-row"><td>11:45 - 12:00</td><td>15 min</td><td><i class="fa-solid fa-code-compare"></i> Stack Overflow y el costo de la recursión.</td></tr>
+            </table>
+        </div>
+
+        <!-- SESION 7 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Sesión 7: Algoritmos de Búsqueda y Ordenamiento</h2>
+                <span>Semana 7</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:15</td><td>15 min</td><td>¿Cómo ordenamos un mazo de cartas?</td></tr>
+                <tr><td>09:15 - 10:30</td><td>75 min</td><td>Teoría: Búsqueda Binaria, Sort nativo de Python (`.sort()`), Custom Comparators.</td></tr>
+                <tr class="break-row"><td>10:30 - 10:45</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Descanso</td></tr>
+                <tr><td>10:45 - 11:45</td><td>60 min</td><td><strong>Desafío 7:</strong> Búsqueda de Patrones Eficiente y Ranking de Jugadores.</td></tr>
+                <tr class="eval-row"><td>11:45 - 12:00</td><td>15 min</td><td><i class="fa-solid fa-code-compare"></i> Búsqueda Binaria como herramienta universal de optimización.</td></tr>
+            </table>
+        </div>
+
+        <!-- SESION 8 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2>Sesión 8: Hackathon ICPC Simulado</h2>
+                <span>Semana 8</span>
+            </div>
+            <table>
+                <tr><td>09:00 - 09:15</td><td>15 min</td><td>Lectura del Contest, Reglas y Conformación de Equipos.</td></tr>
+                <tr><td>09:15 - 11:15</td><td>120 min</td><td><strong>Desafío 8:</strong> Competencia de 5 a 7 problemas variados (Live Scoreboard).</td></tr>
+                <tr class="break-row"><td>11:15 - 11:30</td><td>15 min</td><td><i class="fa-solid fa-mug-hot"></i> Descanso / Congelamiento del Scoreboard</td></tr>
+                <tr class="eval-row"><td>11:30 - 12:00</td><td>30 min</td><td><i class="fa-solid fa-trophy"></i> Resolución conjunta de los problemas más difíciles y Premiación.</td></tr>
+            </table>
+        </div>
+
+    </div>
+</body>
+</html>

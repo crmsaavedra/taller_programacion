@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentaciones - Programación Competitiva en Python</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --secondary: #ec4899;
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.85);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-dark); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 60px 20px; }
+        h1 { font-size: 42px; font-weight: 800; text-align: center; margin-bottom: 10px; background: linear-gradient(135deg, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h1 span { -webkit-text-fill-color: var(--secondary); }
+        .subtitle { color: var(--text-muted); font-size: 18px; text-align: center; margin-bottom: 50px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1100px; width: 100%; }
+        .session-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 30px; text-decoration: none; color: var(--text-main); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); backdrop-filter: blur(10px); position: relative; overflow: hidden; }
+        .session-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent); transform: skewX(-20deg); transition: 0.6s; }
+        .session-card:hover::before { left: 150%; }
+        .session-card:hover { transform: translateY(-10px) scale(1.03); border-color: rgba(139, 92, 246, 0.5); box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2); }
+        .session-number { font-size: 14px; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+        .session-card h2 { font-size: 20px; margin-bottom: 10px; }
+        .session-card p { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+        .session-card .slides-count { margin-top: 15px; font-size: 13px; color: var(--primary); font-weight: 600; }
+        .back-link { display: inline-block; margin-bottom: 30px; color: var(--primary); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .back-link:hover { color: var(--secondary); transform: translateX(-5px); }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver al Hub</a>
+    <h1>Presentaciones <span>Interactivas</span></h1>
+    <p class="subtitle">Selecciona una sesión para abrir sus diapositivas</p>
+    <div class="grid">
+        <a href="presentaciones/sesion1.html" class="session-card">
+            <div class="session-number">Semana 1</div>
+            <h2><i class="fa-solid fa-terminal"></i> Introducción, I/O y Variables</h2>
+            <p>¿Qué es la programación competitiva? Instalación del entorno, lectura/escritura de datos, tipos de datos y operadores aritméticos.</p>
+            <div class="slides-count"><i class="fa-solid fa-layer-group"></i> ~30 diapositivas</div>
+        </a>
+        <a href="presentaciones/sesion2.html" class="session-card">
+            <div class="session-number">Semana 2</div>
+            <h2><i class="fa-solid fa-code-branch"></i> Condicionales y Lógica Booleana</h2>
+            <p>If/elif/else, operadores de comparación, operadores lógicos (and, or, not), anidación y casos borde.</p>
+            <div class="slides-count"><i class="fa-solid fa-layer-group"></i> ~28 diapositivas</div>
+        </a>
+        <a href="presentaciones/sesion3.html" class="session-card">
+            <div class="session-number">Semana 3</div>
+            <h2><i class="fa-solid fa-repeat"></i> Ciclos y Fuerza Bruta</h2>
+            <p>Bucles for y while, range(), break/continue, sumatorias, patrones de iteración y fuerza bruta básica.</p>
+            <div class="slides-count"><i class="fa-solid fa-layer-group"></i> ~30 diapositivas</div>
+        </a>
+        <a href="presentaciones/sesion4.html" class="session-card">
+            <div class="session-number">Semana 4</div>
+            <h2><i class="fa-solid fa-list"></i> Listas, Arreglos y Strings</h2>
+            <p>Creación de listas, slicing, métodos principales, manipulación de cadenas, list comprehensions.</p>
+            <div class="slides-count"><i class="fa-solid fa-layer-group"></i> ~28 diapositivas</div>
+        </a>
+        <a href="presentaciones/sesion5.html" class="session-card">
+            <div class="session-number">Semana 5</div>
+            <h2><i class="fa-solid fa-database"></i> Diccionarios, Sets y Tuplas</h2>
+            <p>Tablas Hash, búsqueda O(1), conteo de frecuencias, conjuntos, operaciones de conjunto y tuplas.</p>
+            <div class="slides-count"><i class="fa-solid fa-layer-group"></i> ~28 diapositivas</div>
+        </a>
+        <a href="presentaciones/sesion6.html" class="session-card">
+            <div class="session-number">Semana 6</div>
+            <h2><i class="fa-solid fa-cubes"></i> Funciones, Modularidad y Recursión</h2>
+            <p>def, return, argumentos, alcance de variables, recursión, memoización básica y stack de llamadas.</p>
+            <div class="slides-count"><i class="fa-solid fa-layer-group"></i> ~28 diapositivas</div>
+        </a>
+        <a href="presentaciones/sesion7.html" class="session-card">
+            <div class="session-number">Semana 7</div>
+            <h2><i class="fa-solid fa-magnifying-glass"></i> Búsqueda y Ordenamiento</h2>
+            <p>Búsqueda lineal vs binaria, sort() y sorted(), comparadores, greedy básico y two pointers.</p>
+            <div class="slides-count"><i class="fa-solid fa-layer-group"></i> ~28 diapositivas</div>
+        </a>
+        <a href="presentaciones/sesion8.html" class="session-card">
+            <div class="session-number">Semana 8</div>
+            <h2><i class="fa-solid fa-trophy"></i> Hackathon ICPC Simulado</h2>
+            <p>Revisión general, estrategias de competencia, simulacro completo y premiación final.</p>
+            <div class="slides-count"><i class="fa-solid fa-layer-group"></i> ~20 diapositivas</div>
+        </a>
+    </div>
+</body>
+</html>

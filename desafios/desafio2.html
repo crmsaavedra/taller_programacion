@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Desafío 2 - Control de Tráfico</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; background: #1e1e1e; color: #d4d4d4; padding: 40px; }
+        .problem-box { background: #252526; padding: 30px; border-radius: 10px; border-left: 5px solid #ec4899; }
+        h1 { color: #ec4899; }
+        .io-box { background: #000; padding: 15px; border-radius: 5px; color: #4af626; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="problem-box">
+        <h1>Problema B: Control de Tráfico Inteligente</h1>
+        <p><strong>Contexto:</strong> La municipalidad quiere optimizar el tráfico en una intersección crítica. Tienes datos de la cantidad de autos en la Vía Norte (N) y la Vía Este (E), además de un indicador de si está lloviendo (R).</p>
+        
+        <p><strong>Reglas de Negocio:</strong></p>
+        <ul>
+            <li>Si hay más de 50 autos en N y menos de 20 en E, dar prioridad a "NORTE".</li>
+            <li>Si hay más de 50 autos en E y menos de 20 en N, dar prioridad a "ESTE".</li>
+            <li>En cualquier otro caso, el estado es "NORMAL".</li>
+            <li>Si R es 1 (Lloviendo), se debe imprimir "PRECAUCION " antes del estado.</li>
+        </ul>
+        
+        <h3>Entrada:</h3>
+        <p>Tres enteros separados por espacio: <code>N</code>, <code>E</code>, <code>R</code> (0 o 1).</p>
+        
+        <h3>Salida:</h3>
+        <p>El estado del semáforo según las reglas.</p>
+        
+        <h3>Ejemplo de Entrada:</h3>
+        <div class="io-box">60 15 1</div>
+        
+        <h3>Ejemplo de Salida:</h3>
+        <div class="io-box">PRECAUCION NORTE</div>
+    </div>
+</body>
+</html>

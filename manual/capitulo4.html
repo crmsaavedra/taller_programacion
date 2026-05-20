@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Cap 4: Ciclos y Complejidad</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="estilos.css"></head><body>
+<div class="topbar"><a href="capitulo3.html"><i class="fa-solid fa-arrow-left"></i> Cap anterior</a><span class="title">Capítulo 4 de 9</span><a href="capitulo5.html">Siguiente <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="content">
+<h1><i class="fa-solid fa-arrows-spin" style="color:var(--primary);"></i> Capítulo 4: Ciclos, Patrones y Complejidad</h1>
+<p style="font-size:18px;color:#64748b;">Sesión 3. for, while, range(), patrones fundamentales, break/continue, for-else, la regla de los 10⁷ y fuerza bruta.</p>
+
+<h2>4.1 El Bucle for y range()</h2>
+<p>Usamos <code>for</code> cuando sabemos de antemano cuántas veces queremos repetir algo. La función <code>range()</code> genera una secuencia de números que el <code>for</code> recorre uno por uno.</p>
+
+<pre><code>for i in range(5):
+    print(i)
+# Imprime: 0, 1, 2, 3, 4 (5 números, desde 0 hasta 4)</code></pre>
+
+<p>¿Por qué empieza en 0 y no en 1? Porque en informática los índices empiezan en 0. <code>range(5)</code> genera exactamente 5 números: 0, 1, 2, 3, 4. El 5 NUNCA se incluye (es exclusivo).</p>
+
+<h3>Las 4 formas de range()</h3>
+<table><tr><th>Forma</th><th>Significado</th><th>Ejemplo</th><th>Genera</th></tr>
+<tr><td><code>range(n)</code></td><td>De 0 hasta n-1</td><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td></tr>
+<tr><td><code>range(a, b)</code></td><td>De a hasta b-1</td><td><code>range(2, 7)</code></td><td>2, 3, 4, 5, 6</td></tr>
+<tr><td><code>range(a, b, s)</code></td><td>De a hasta b-1 con saltos de s</td><td><code>range(0, 10, 2)</code></td><td>0, 2, 4, 6, 8</td></tr>
+<tr><td><code>range(n, 0, -1)</code></td><td>Hacia atrás</td><td><code>range(5, 0, -1)</code></td><td>5, 4, 3, 2, 1</td></tr></table>
+
+<h3>Iterar sobre elementos directamente</h3>
+<p>No siempre necesitas el índice. Puedes recorrer los elementos de una lista directamente:</p>
+<pre><code>frutas = ["manzana", "pera", "uva"]
+
+# Solo los elementos:
+for fruta in frutas:
+    print(fruta)
+
+# Con índice Y valor simultáneamente (enumerate):
+for idx, fruta in enumerate(frutas):
+    print(f"Posición {idx}: {fruta}")
+# Posición 0: manzana
+# Posición 1: pera
+# Posición 2: uva
+
+# Iterar sobre los caracteres de un string:
+for letra in "PYTHON":
+    print(letra)  # P, Y, T, H, O, N</code></pre>
+
+<h2>4.2 Los 4 Patrones Fundamentales de CP</h2>
+<p>Estos patrones aparecen en el 90% de todos los problemas. Memorízalos.</p>
+
+<div class="box">
+<h4>Patrón 1: El Acumulador</h4>
+<p>Una variable neutra (generalmente 0 para sumas, 1 para multiplicaciones) que va acumulando resultados en cada iteración del ciclo.</p>
+<pre><code># Sumar todos los números del 1 al 100 (historia de Gauss)
+total = 0
+for i in range(1, 101):
+    total += i       # total = total + i
+print(total)         # 5050
+
+# Multiplicar todos los elementos de un arreglo (producto)
+producto = 1
+arr = [2, 3, 4]
+for num in arr:
+    producto *= num
+print(producto)      # 24
+
+# Acumular la suma de los números pares de una lista
+suma_pares = 0
+arr = [1, 4, 7, 8, 3, 10]
+for num in arr:
+    if num % 2 == 0:
+        suma_pares += num
+print(suma_pares)    # 4 + 8 + 10 = 22</code></pre>
+</div>
+
+<div class="box">
+<h4>Patrón 2: El Contador</h4>
+<p>Una variable que se incrementa en 1 cada vez que ocurre un evento específico.</p>
+<pre><code># ¿Cuántos números pares hay?
+pares = 0
+arr = [3, 8, 15, 22, 7, 10]
+for num in arr:
+    if num % 2 == 0:
+        pares += 1
+print(f"Hay {pares} números pares")  # 3
+
+# ¿Cuántas vocales tiene un texto?
+vocales = 0
+texto = "Programacion Competitiva"
+for c in texto.lower():
+    if c in "aeiou":
+        vocales += 1
+print(f"Vocales: {vocales}")  # 10</code></pre>
+</div>
+
+<div class="box">
+<h4>Patrón 3: El Máximo / Mínimo</h4>
+<p>Inicializa con un valor extremo y actualiza cuando encuentras algo mejor.</p>
+<pre><code>arr = [3, 8, -15, 22, 7, 10]
+
+# Encontrar el máximo manualmente
+maximo = arr[0]          # Inicializa con el primer elemento REAL
+for num in arr:
+    if num > maximo:
+        maximo = num
+print(f"Máximo: {maximo}")  # 22
+
+# Encontrar el mínimo
+minimo = arr[0]
+for num in arr:
+    if num < minimo:
+        minimo = num
+print(f"Mínimo: {minimo}")  # -15
+
+# Atajos de Python (built-in):
+print(max(arr))  # 22
+print(min(arr))  # -15</code></pre>
+<div class="alert alert-warn"><i class="fa-solid fa-bug"></i>
+<div><strong>Error clásico:</strong> Inicializar <code>maximo = 0</code>. Si todos los números son negativos (ej: [-5, -3, -1]), tu máximo quedaría en 0 en vez de -1. Siempre inicializa con <code>arr[0]</code> o <code>float('-inf')</code>.</div></div>
+</div>
+
+<div class="box">
+<h4>Patrón 4: La Bandera (Flag)</h4>
+<p>Un booleano que empieza en un estado y cambia cuando se detecta algo.</p>
+<pre><code># ¿Existe algún número negativo en el arreglo?
+tiene_negativo = False
+arr = [3, 8, -15, 22, 7]
+
+for num in arr:
+    if num < 0:
+        tiene_negativo = True
+        break  # Ya encontramos uno, no necesitamos seguir
+
+if tiene_negativo:
+    print("Sí tiene negativos")
+else:
+    print("Todos son positivos o cero")</code></pre>
+</div>
+
+<h2>4.3 El Bucle while</h2>
+<p>Se repite <strong>mientras</strong> la condición sea verdadera. Úsalo cuando no sabes cuántas iteraciones necesitas.</p>
+<pre><code># Cuenta regresiva
+n = 5
+while n > 0:
+    print(n)
+    n -= 1    # ¡OBLIGATORIO! Sin esto, ciclo infinito
+# Imprime: 5, 4, 3, 2, 1
+
+# Dividir un número entre 2 hasta que sea impar
+n = 48
+while n % 2 == 0:
+    n //= 2
+print(n)  # 3 (48 → 24 → 12 → 6 → 3)</code></pre>
+
+<div class="alert alert-danger"><i class="fa-solid fa-infinity"></i>
+<div><strong>Ciclo infinito = TLE asegurado:</strong> Si olvidas actualizar la variable de control (ej: olvidar <code>n -= 1</code>), la condición nunca será False y el programa se colgará para siempre. El Juez lo abortará después de 1 segundo con un TLE.</div></div>
+
+<h2>4.4 break, continue y for-else</h2>
+
+<h3>break: Destruir el ciclo</h3>
+<pre><code># Encontrar el primer número par y detenerse
+arr = [3, 7, 9, 4, 8, 2]
+for num in arr:
+    if num % 2 == 0:
+        print(f"Primer par: {num}")  # 4
+        break  # Sale del for inmediatamente</code></pre>
+
+<h3>continue: Saltar una iteración</h3>
+<pre><code># Imprimir todos excepto los múltiplos de 3
+for i in range(10):
+    if i % 3 == 0:
+        continue  # Salta al siguiente i
+    print(i)       # Imprime: 1, 2, 4, 5, 7, 8</code></pre>
+
+<h3>for-else: Detectar si el ciclo terminó naturalmente</h3>
+<p>El bloque <code>else</code> de un <code>for</code> solo se ejecuta si el ciclo terminó TODAS sus iteraciones sin hacer <code>break</code>.</p>
+<pre><code>objetivo = 42
+arr = [1, 5, 8, 20, 33]
+
+for num in arr:
+    if num == objetivo:
+        print("¡Encontrado!")
+        break
+else:
+    # Esto SOLO se ejecuta si el for terminó sin break
+    print("No se encontró el objetivo")
+# Imprime: "No se encontró el objetivo"</code></pre>
+
+<h2>4.5 Complejidad Temporal: La Regla de los 10⁷</h2>
+<p>Esta es quizás la regla más importante de toda la programación competitiva. Python puede ejecutar aproximadamente <strong>10 millones (10⁷) de operaciones simples por segundo</strong>. Esto te permite predecir si tu código será AC o TLE antes de escribirlo.</p>
+
+<table><tr><th>Tu algoritmo</th><th>Operaciones para N=100,000</th><th>Tiempo estimado</th><th>Veredicto</th></tr>
+<tr><td>O(N)</td><td>100,000</td><td>0.01 seg</td><td style="color:var(--green);font-weight:bold;">AC ✓</td></tr>
+<tr><td>O(N log N)</td><td>1,700,000</td><td>0.17 seg</td><td style="color:var(--green);font-weight:bold;">AC ✓</td></tr>
+<tr><td>O(N²)</td><td>10,000,000,000</td><td>1000 seg</td><td style="color:var(--red);font-weight:bold;">TLE ✗</td></tr></table>
+
+<p>Proceso mental antes de codear:</p>
+<ol>
+    <li>Lee el enunciado y encuentra el <strong>valor máximo de N</strong>.</li>
+    <li>Multiplica N por tu complejidad algorítmica.</li>
+    <li>Si el resultado supera 10⁷, necesitas un algoritmo más eficiente.</li>
+</ol>
+
+<h2>4.6 Fuerza Bruta</h2>
+<p>La estrategia más simple: probar TODAS las posibilidades. Solo funciona si N es pequeño.</p>
+<pre><code># ¿Existe un par de números en el arreglo que sume K?
+arr = [1, 5, 2, 8, 9]
+k = 10
+encontrado = False
+
+for i in range(len(arr)):
+    for j in range(i + 1, len(arr)):
+        if arr[i] + arr[j] == k:
+            print(f"Par encontrado: {arr[i]} + {arr[j]}")
+            encontrado = True
+            break
+    if encontrado:
+        break
+
+if not encontrado:
+    print("No existe par que sume", k)</code></pre>
+
+<p>Este algoritmo es O(N²). Funciona si N ≤ 3,000. Si N = 100,000, necesitas la técnica del Capítulo 6 (diccionarios).</p>
+
+<div class="nav-bottom">
+    <a href="capitulo3.html"><i class="fa-solid fa-arrow-left"></i> Cap 3</a>
+    <a href="capitulo5.html">Cap 5: Strings y Listas <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</div></body></html>

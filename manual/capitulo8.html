@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Cap 8: Búsqueda Binaria y Two Pointers</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="estilos.css"></head><body>
+<div class="topbar"><a href="capitulo7.html"><i class="fa-solid fa-arrow-left"></i> Cap anterior</a><span class="title">Capítulo 8 de 9</span><a href="capitulo9.html">Siguiente <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="content">
+<h1><i class="fa-solid fa-magnifying-glass" style="color:var(--primary);"></i> Capítulo 8: Búsqueda Binaria, Ordenamiento y Two Pointers</h1>
+<p style="font-size:18px;color:#64748b;">Sesión 7. Búsqueda binaria O(log N), bisect, sort con key/lambda, Two Pointers y algoritmos Greedy.</p>
+
+<h2>8.1 Búsqueda Binaria: O(log N)</h2>
+<p>Imagina que buscas una palabra en un diccionario de papel de 1000 páginas. No la buscas de la página 1 a la 1000 (búsqueda lineal O(N)). Abres el diccionario por la mitad (~página 500), ves si tu palabra está antes o después, y descartas la mitad irrelevante. Luego repites con la mitad restante.</p>
+
+<p><strong>Requisito OBLIGATORIO:</strong> El arreglo DEBE estar ordenado. Si no lo está, ordénalo primero con <code>.sort()</code> (O(N log N)).</p>
+
+<p>En un arreglo de 1,000,000 de elementos, la búsqueda binaria encuentra cualquier elemento en máximo <strong>20 pasos</strong> (porque log₂(1,000,000) ≈ 20). Compare con la búsqueda lineal que necesitaría hasta 1,000,000 de pasos.</p>
+
+<h3>Implementación paso a paso</h3>
+<pre><code>def binary_search(arr, objetivo):
+    lo = 0                  # Puntero izquierdo (inicio del rango)
+    hi = len(arr) - 1       # Puntero derecho (fin del rango)
+    
+    while lo <= hi:         # Mientras el rango sea válido
+        mid = (lo + hi) // 2  # Punto medio (siempre división ENTERA)
+        
+        if arr[mid] == objetivo:
+            return mid          # ¡ENCONTRADO! Devuelve el índice
+        elif arr[mid] < objetivo:
+            lo = mid + 1        # Objetivo está a la DERECHA → descarta izquierda
+        else:
+            hi = mid - 1        # Objetivo está a la IZQUIERDA → descarta derecha
+    
+    return -1                   # No se encontró
+
+# Ejemplo:
+arr = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
+print(binary_search(arr, 23))   # 5 (índice donde está el 23)
+print(binary_search(arr, 15))   # -1 (no existe)</code></pre>
+
+<h3>Traza paso a paso</h3>
+<p>Buscando el 23 en <code>[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]</code>:</p>
+<ol>
+    <li><code>lo=0, hi=9, mid=4</code>. <code>arr[4]=16 < 23</code> → <code>lo = 5</code></li>
+    <li><code>lo=5, hi=9, mid=7</code>. <code>arr[7]=56 > 23</code> → <code>hi = 6</code></li>
+    <li><code>lo=5, hi=6, mid=5</code>. <code>arr[5]=23 == 23</code> → ¡Encontrado! Return 5</li>
+</ol>
+<p>Solo 3 pasos para encontrarlo en un arreglo de 10 elementos.</p>
+
+<h2>8.2 El módulo bisect (la versión pro)</h2>
+<p>En competencia no quieres escribir tu propia búsqueda binaria cada vez. Python trae <code>bisect</code>, implementado en C, que es ultra rápido.</p>
+
+<pre><code>from bisect import bisect_left, bisect_right, insort
+
+arr = [1, 2, 4, 4, 5, 8]  # DEBE estar ordenado
+
+# bisect_left: índice de la PRIMERA aparición (o dónde insertarías)
+print(bisect_left(arr, 4))   # 2 (primer 4 está en índice 2)
+
+# bisect_right: índice DESPUÉS de la última aparición
+print(bisect_right(arr, 4))  # 4 (después del último 4)
+
+# ¿Cuántas veces aparece el 4?
+cantidad = bisect_right(arr, 4) - bisect_left(arr, 4)
+print(cantidad)  # 4 - 2 = 2
+
+# ¿Existe el 4?
+idx = bisect_left(arr, 4)
+existe = idx < len(arr) and arr[idx] == 4  # True
+
+# insort: insertar un elemento MANTENIENDO el orden
+insort(arr, 3)
+print(arr)  # [1, 2, 3, 4, 4, 5, 8]</code></pre>
+
+<h2>8.3 Ordenamiento Avanzado con sort()</h2>
+<p>La función <code>.sort()</code> de Python usa <strong>Timsort</strong> internamente, un algoritmo O(N log N) híbrido entre Merge Sort e Insertion Sort. Es extremadamente eficiente para datos del mundo real.</p>
+
+<h3>sort() vs sorted()</h3>
+<pre><code>arr = [3, 1, 4, 1, 5]
+
+# .sort() modifica la lista original (in-place)
+arr.sort()
+print(arr)  # [1, 1, 3, 4, 5]
+
+# sorted() devuelve una NUEVA lista sin tocar la original
+arr2 = [3, 1, 4]
+nueva = sorted(arr2)
+print(arr2)  # [3, 1, 4] (sin cambios)
+print(nueva) # [1, 3, 4]</code></pre>
+
+<h3>Ordenar por criterio personalizado con key</h3>
+<pre><code># Por longitud de string
+palabras = ["javascript", "go", "python", "c"]
+palabras.sort(key=len)
+# ['c', 'go', 'python', 'javascript']
+
+# Por el segundo elemento de tuplas
+datos = [("Ana", 90), ("Luis", 85), ("Zoe", 95)]
+datos.sort(key=lambda x: x[1])
+# [('Luis', 85), ('Ana', 90), ('Zoe', 95)]
+
+# Descendente
+datos.sort(key=lambda x: x[1], reverse=True)
+# [('Zoe', 95), ('Ana', 90), ('Luis', 85)]
+
+# Múltiples criterios: nota DESC, nombre ASC (desempate)
+datos = [("Ana", 90), ("Luis", 90), ("Zoe", 95)]
+datos.sort(key=lambda x: (-x[1], x[0]))
+# [('Zoe', 95), ('Ana', 90), ('Luis', 90)]
+# El truco: negar el número (-x[1]) invierte el orden de ese criterio</code></pre>
+
+<h2>8.4 Two Pointers (Dos Punteros)</h2>
+<p>Técnica para arreglos <strong>ordenados</strong>. Usas dos índices: uno al inicio (<code>lo</code>) y otro al final (<code>hi</code>). Los mueves estratégicamente para reducir O(N²) a O(N).</p>
+
+<pre><code># Problema: En un arreglo ordenado, ¿dos números suman K?
+arr = [2, 7, 11, 15, 20, 25]
+target = 22
+lo = 0
+hi = len(arr) - 1
+
+while lo < hi:
+    suma = arr[lo] + arr[hi]
+    if suma == target:
+        print(f"Encontrado: {arr[lo]} + {arr[hi]} = {target}")
+        break
+    elif suma < target:
+        lo += 1    # La suma es pequeña → necesitamos un número más grande
+    else:
+        hi -= 1    # La suma es grande → necesitamos un número más pequeño
+
+# Traza: (lo=0,hi=5) 2+25=27>22 → hi=4
+#         (lo=0,hi=4) 2+20=22==22 → ¡Encontrado!</code></pre>
+
+<h2>8.5 Algoritmos Greedy (Voraces)</h2>
+<p>Un algoritmo Greedy toma la <strong>mejor opción local en cada paso</strong> y espera que el resultado global sea óptimo. No siempre funciona (a veces necesitas programación dinámica), pero para muchos problemas clásicos es perfecto y fácil de implementar.</p>
+
+<h3>Ejemplo: Dar cambio con mínimas monedas</h3>
+<pre><code>cambio = 780
+monedas = [500, 100, 50, 10, 5, 1]
+total_monedas = 0
+detalle = []
+
+for m in monedas:
+    cantidad = cambio // m    # ¿Cuántas monedas de este tipo caben?
+    total_monedas += cantidad
+    if cantidad > 0:
+        detalle.append(f"{cantidad}×${m}")
+    cambio %= m               # Lo que sobra
+
+print(f"Total: {total_monedas} monedas")  # 7
+print(", ".join(detalle))  # 1×$500, 2×$100, 1×$50, 3×$10</code></pre>
+
+<h3>Ejemplo: Máximo de actividades sin superposición</h3>
+<pre><code>actividades = [(1,3), (2,5), (3,4), (5,7), (6,8), (8,10)]
+# Greedy: ordena por hora de FIN y toma las que no se solapan
+actividades.sort(key=lambda x: x[1])
+
+fin_actual = 0
+seleccionadas = []
+
+for inicio, fin in actividades:
+    if inicio >= fin_actual:
+        seleccionadas.append((inicio, fin))
+        fin_actual = fin
+
+print(f"Máximo: {len(seleccionadas)} actividades")
+print(seleccionadas)  # [(1,3), (3,4), (5,7), (8,10)]</code></pre>
+
+<div class="nav-bottom">
+    <a href="capitulo7.html"><i class="fa-solid fa-arrow-left"></i> Cap 7</a>
+    <a href="capitulo9.html">Cap 9: Big O y Estrategia <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</div></body></html>

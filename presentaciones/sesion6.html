@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 6 - Funciones y Recursión</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/night.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/monokai.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary: #8b5cf6;
+        --secondary: #ec4899;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --dark-bg: #0f172a;
+        --card-bg: rgba(30, 41, 59, 0.7);
+    }
+    .reveal { font-family: 'Inter', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { font-family: 'Inter', sans-serif; font-weight: 800; text-transform: none; letter-spacing: -1px; }
+    .reveal h1 { font-size: 2.1em; background: linear-gradient(135deg, #fff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .reveal h2 { color: var(--primary); font-size: 1.3em; margin-bottom: 20px; }
+    .reveal h3 { color: var(--secondary); font-size: 0.9em; }
+    .reveal p, .reveal li { font-size: 0.65em; line-height: 1.5; }
+    .reveal code { font-family: 'Fira Code', monospace; }
+    .reveal pre { box-shadow: 0 10px 25px rgba(0,0,0,0.4); border-radius: 8px; border: 1px solid rgba(139, 92, 246, 0.3); }
+    .reveal pre code { padding: 12px; font-size: 0.75em; }
+    
+    /* Layouts */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    
+    /* UI Elements */
+    .card { background: var(--card-bg); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+    .icon-box { font-size: 2.5em; margin-bottom: 10px; color: var(--primary); }
+    .accent { color: var(--secondary); font-weight: 600; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.5em; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .badge-primary { background: var(--primary); color: white; }
+    .badge-success { background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid var(--success); }
+    .badge-danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); border: 1px solid var(--danger); }
+    .badge-warning { background: rgba(245, 158, 11, 0.2); color: var(--warning); border: 1px solid var(--warning); }
+    
+    /* Custom Tables */
+    table.modern { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: 0.7em; }
+    table.modern th { background: transparent; color: var(--text-muted); text-transform: uppercase; font-weight: 600; padding: 8px 15px; border-bottom: 2px solid rgba(255,255,255,0.1); }
+    table.modern td { background: var(--card-bg); padding: 15px; }
+    table.modern td:first-child { border-radius: 8px 0 0 8px; font-family: 'Fira Code'; font-weight: bold; color: var(--primary); }
+    table.modern td:last-child { border-radius: 0 8px 8px 0; }
+
+    /* Floating Animations */
+    .float { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    
+    .pulse { animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- PORTADA -->
+<section data-background-gradient="radial-gradient(circle at center, #0f172a 0%, #1e1b4b 100%)">
+    <i class="fa-solid fa-cubes" style="font-size: 6em; color: #a78bfa; margin-bottom: 20px;"></i>
+    <h1>Funciones, Modularidad <br><span style="color: #ec4899;">y Recursión</span></h1>
+    <div class="card" style="display: inline-block; padding: 15px 40px; margin-top: 30px;">
+        <h3 style="margin: 0; color: white; font-size: 1.2em;">Sesión 6: <span style="color: #8b5cf6;">Delega el Trabajo</span></h3>
+    </div>
+    <p style="margin-top: 40px; color: #94a3b8; font-size: 0.8em;"><i class="fa-solid fa-clock"></i> Semana 6 de 8</p>
+</section>
+
+<!-- MASCOTA: BYTE -->
+<section>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 40px;">
+        <div style="font-size: 8em; color: #8b5cf6; animation: spin 6s linear infinite;">
+            <i class="fa-solid fa-yin-yang"></i>
+        </div>
+        <div class="card" style="position: relative; padding: 30px; border-radius: 20px; border-left: 5px solid #8b5cf6; text-align: left; max-width: 500px;">
+            <div style="position: absolute; left: -15px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 15px solid transparent; border-bottom: 15px solid transparent; border-right: 15px solid var(--card-bg);"></div>
+            <h3 style="margin: 0 0 10px 0; color: #8b5cf6;">Byte (Modo Zen)</h3>
+            <p style="margin: 0; font-size: 0.9em; font-style: italic;">"Respirar, exhalar... La respuesta a tu problema ya estaba dentro de tu problema. Hoy escribiremos menos código usando Funciones, y nos llamaremos a nosotros mismos usando la magia de la Recursión."</p>
+        </div>
+    </div>
+</section>
+
+<!-- EMOCIONES BYTE -->
+<section>
+    <h2>¿Cómo te sientes hoy?</h2>
+    <p style="color: #94a3b8; margin-bottom: 30px;">Selecciona tu estado de ánimo para comenzar:</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; max-width: 1000px; margin: 0 auto;">
+        
+        <!-- Motivado -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #10b981; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #10b981; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #10b981; box-shadow: 0 0 10px rgba(16,185,129,0.3);">
+                    <i class="fa-solid fa-face-grin-stars fa-bounce" style="font-size: 2.5em; color: #10b981;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Motivado</p>
+        </div>
+
+        <!-- Tranquilo -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #3b82f6; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #3b82f6; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #3b82f6; box-shadow: 0 0 10px rgba(59,130,246,0.3);">
+                    <i class="fa-solid fa-face-smile" style="font-size: 2.5em; color: #3b82f6; animation: pulse 3s infinite;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Tranquilo</p>
+        </div>
+
+        <!-- Confundido -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #facc15; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #facc15; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #facc15; box-shadow: 0 0 10px rgba(250,204,21,0.3);">
+                    <i class="fa-solid fa-face-flushed fa-spin-pulse" style="font-size: 2.5em; color: #facc15;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Confundido</p>
+        </div>
+
+        <!-- Frustrado -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #ef4444; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #ef4444; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #ef4444; box-shadow: 0 0 10px rgba(239,68,68,0.3);">
+                    <i class="fa-solid fa-face-angry fa-shake" style="font-size: 2.5em; color: #ef4444;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Frustrado</p>
+        </div>
+
+        <!-- Ansioso -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #ec4899; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #ec4899; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #ec4899; box-shadow: 0 0 10px rgba(236,72,153,0.3);">
+                    <i class="fa-solid fa-face-grimace fa-beat" style="font-size: 2.5em; color: #ec4899;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Ansioso</p>
+        </div>
+
+        <!-- Sin Energía -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #f97316; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #f97316; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #f97316; box-shadow: 0 0 10px rgba(249,115,22,0.3);">
+                    <i class="fa-solid fa-face-tired fa-fade" style="font-size: 2.5em; color: #f97316;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Sin Energía</p>
+        </div>
+
+        <!-- Mareado -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #a855f7; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #a855f7; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #a855f7; box-shadow: 0 0 10px rgba(168,85,247,0.3);">
+                    <i class="fa-solid fa-face-dizzy fa-flip" style="font-size: 2.5em; color: #a855f7;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Mareado</p>
+        </div>
+
+        <!-- Hiperactivo -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #14b8a6; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #14b8a6; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #14b8a6; box-shadow: 0 0 10px rgba(20,184,166,0.3);">
+                    <i class="fa-solid fa-face-laugh-squint fa-beat-fade" style="font-size: 2.5em; color: #14b8a6;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Hiperactivo</p>
+        </div>
+
+        <!-- Modo Ninja -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #ffffff; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #ffffff; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #ffffff; box-shadow: 0 0 10px rgba(255,255,255,0.3);">
+                    <i class="fa-solid fa-user-ninja" style="font-size: 2.5em; color: #ffffff;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Modo Ninja</p>
+        </div>
+
+        <!-- Error 404 -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #64748b; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #64748b; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #64748b; box-shadow: 0 0 10px rgba(100,116,139,0.3);">
+                    <i class="fa-solid fa-skull-crossbones" style="font-size: 2.5em; color: #94a3b8;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Error 404</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- QUÉ SON FUNCIONES -->
+<section>
+    <h2>¿Por qué Funciones?</h2>
+    <p>Para no repetir el mismo código mil veces. ¡Don't Repeat Yourself (DRY)!</p>
+    
+    <div class="grid-2" style="margin-top: 30px;">
+        <pre style="margin:0;"><code class="python" data-trim data-line-numbers="1-2|4-5">
+            def saludar(nombre):
+                print(f"Hola, {nombre}!")
+            
+            saludar("Neo")   # Hola, Neo!
+            saludar("Morpheus") # Hola, Morpheus!
+        </code></pre>
+        
+        <div class="card fragment fade-left">
+            <h4 style="margin:0; color: #10b981;"><i class="fa-solid fa-gear"></i> Las Partes</h4>
+            <ul style="font-size: 0.75em; margin-top: 10px;">
+                <li><code>def</code>: La palabra mágica que crea la función.</li>
+                <li><code>nombre</code>: El <span class="accent">Parámetro</span> (una variable interna).</li>
+                <li><code>"Neo"</code>: El <span class="accent">Argumento</span> (el dato que enviamos).</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- RETURN -->
+<section>
+    <h2><code>return</code> — El Resultado</h2>
+    <p>Una función que solo imprime no es muy útil matemáticamente. Necesitamos que <strong>devuelva</strong> un valor.</p>
+    
+    <pre><code class="python" data-trim data-line-numbers="1-2|4-5|7-8">
+        def sumar(a, b):
+            return a + b
+        
+        resultado = sumar(3, 5)
+        print(resultado)  # 8
+        
+        # O usarlas en ecuaciones más grandes:
+        total = sumar(10, 20) * sumar(2, 3) 
+    </code></pre>
+    <p class="fragment" style="color:#ef4444; font-size:0.8em;"><i class="fa-solid fa-triangle-exclamation"></i> Al ejecutar <code>return</code>, la función termina inmediatamente.</p>
+</section>
+
+<!-- DESAFÍO INTERMEDIO -->
+<section data-background-color="#312e81">
+    <h2><i class="fa-solid fa-dumbbell" style="color: #facc15;"></i> Desafío Intermedio</h2>
+    <h3 style="color: white;">Fórmula Cuadrática Modular</h3>
+    <div class="card" style="text-align: left;">
+        <p><strong>Contexto:</strong> Estás cansado de escribir <code>x**2 + 2*x + 1</code>.</p>
+        <p>Escribe una función <code>def calcular(x):</code> que reciba un número y retorne el resultado de esa fórmula. Luego llama la función en un print pasándole el número 5.</p>
+        <pre style="margin-top: 15px;"><code class="python" data-trim>
+            def calcular(x):
+                # TODO: Retorna x^2 + 2x + 1
+            
+            print(calcular(5)) # Debería imprimir 36
+        </code></pre>
+    </div>
+</section>
+
+<!-- LAMBDA -->
+<section>
+    <section data-background-color="#4c1d95">
+        <i class="fa-solid fa-bolt" style="font-size: 5em; color: #f59e0b; margin-bottom: 20px;"></i>
+        <h2>Funciones Lambda</h2>
+        <p>Funciones de una sola línea (anónimas).</p>
+    </section>
+
+    <section>
+        <h2>Lambda en Acción</h2>
+        <p>Son geniales para definir reglas de ordenamiento personalizadas.</p>
+        
+        <pre><code class="python" data-trim data-line-numbers="1-2|4-5|7-9">
+            # Función normal
+            def doble(x): return x * 2
+            
+            # Función Lambda
+            doble = lambda x: x * 2
+            
+            # Uso Mágico en sort()
+            alumnos = [("Ana", 80), ("Luis", 95), ("Zoe", 90)]
+            alumnos.sort(key=lambda x: x[1]) # Ordenar por la nota
+        </code></pre>
+        <p class="fragment accent"><code>key=lambda x: x[1]</code> significa "A la hora de ordenar, fíjate solo en el elemento del índice 1".</p>
+    </section>
+</section>
+
+<!-- RECURSIÓN -->
+<section>
+    <section data-background-gradient="linear-gradient(to right, #0f172a, #831843)">
+        <i class="fa-solid fa-infinity" style="font-size: 5em; color: #ec4899; margin-bottom: 20px;"></i>
+        <h2>Recursión</h2>
+        <p>Para entender la recursión, primero debes entender la recursión.</p>
+    </section>
+
+    <section>
+        <h2>¿Qué es la Recursión?</h2>
+        <p>Es una función que <span class="accent">se llama a sí misma</span> para resolver un problema más pequeño.</p>
+        
+        <div class="grid-2" style="margin-top: 30px;">
+            <pre style="margin:0;"><code class="python" data-trim data-line-numbers="1-5|2-3|4-5">
+                def factorial(n):
+                    if n == 1:       # 1. CASO BASE
+                        return 1
+                    else:            # 2. CASO RECURSIVO
+                        return n * factorial(n - 1)
+            </code></pre>
+            
+            <div class="card fragment fade-left" style="border-color: #f59e0b;">
+                <h4 style="margin:0; color: #f59e0b;"><i class="fa-solid fa-hand"></i> El Caso Base</h4>
+                <p style="font-size: 0.75em; margin-top: 10px;">Toda recursión <strong>DEBE</strong> tener una condición para detenerse. Si no la tiene, tendrás un ciclo infinito (RecursionError).</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>El Monstruo de O(2ⁿ): Fibonacci</h2>
+        
+        <pre><code class="python" data-trim>
+            def fib(n):
+                if n <= 1:
+                    return n
+                return fib(n-1) + fib(n-2)
+        </code></pre>
+        
+        <div class="fragment fade-up card" style="margin-top: 20px; border-color: #ef4444; text-align:left;">
+            <p style="margin:0; color: #ef4444; font-weight:bold;">¡Peligro de TLE!</p>
+            <p style="font-size: 0.8em; margin: 10px 0 0 0;">Esta función recalcula los mismos valores miles de veces. Para <code>fib(40)</code> tardará minutos. Para <code>fib(100)</code> tardará milenios.</p>
+        </div>
+    </section>
+</section>
+
+<!-- COFFEE BREAK -->
+<section data-background-gradient="radial-gradient(circle at center, #111827 0%, #000000 100%)">
+    <i class="fa-solid fa-mug-hot pulse" style="font-size: 5em; color: #f59e0b; margin-bottom: 20px;"></i>
+    <h1 style="font-size: 3em;">Coffee Break</h1>
+    <p style="color: #94a3b8; font-size: 1.2em;">La recursión da dolor de cabeza. ¡15 minutos libres!</p>
+    <div style="margin-top: 30px;">
+        <div id="timer6" style="font-size: 4em; font-family: 'Fira Code', monospace; color: #10b981; text-shadow: 0 0 20px rgba(16,185,129,0.5);">15:00</div>
+        <button onclick="startTimer(15, 'timer6')" style="margin-top: 20px; padding: 15px 30px; font-size: 1em; background: #8b5cf6; border: none; color: white; border-radius: 8px; cursor: pointer;"><i class="fa-solid fa-play"></i> Iniciar Temporizador</button>
+    </div>
+</section>
+
+<!-- MEMOIZACIÓN -->
+<section>
+    <h2>Memoización al Rescate</h2>
+    <p>¿Y si guardamos (memorizamos) en un <span class="accent">Diccionario</span> lo que ya calculamos?</p>
+    
+    <pre><code class="python" data-trim data-line-numbers="1|3-4|5-6|7-8">
+        memo = {}
+        def fib(n):
+            if n in memo:      # ¿Ya lo calculé antes?
+                return memo[n] # ¡Sí! Lo devuelvo al instante
+            if n <= 1:
+                return n
+            memo[n] = fib(n-1) + fib(n-2) # Lo calculo y LO GUARDO
+            return memo[n]
+    </code></pre>
+    <p class="fragment" style="color: #10b981; font-weight:bold;"><i class="fa-solid fa-rocket"></i> Redujimos el tiempo de O(2ⁿ) a O(N). Magia pura.</p>
+</section>
+
+<!-- LRU_CACHE -->
+<section>
+    <h2>El Atajo de Python: <code>@lru_cache</code></h2>
+    <p>Python puede hacer la memoización por ti con una sola línea de código.</p>
+    
+    <pre><code class="python" data-trim data-line-numbers="1-2|4-7">
+        from functools import lru_cache
+
+        @lru_cache(maxsize=None)
+        def fib(n):
+            if n <= 1:
+                return n
+            return fib(n-1) + fib(n-2)
+    </code></pre>
+    <p class="fragment accent">Un decorador mágico que crea el diccionario interno automáticamente.</p>
+</section>
+
+<!-- RESUMEN -->
+<section>
+    <h2><i class="fa-solid fa-list-check" style="color: #10b981;"></i> ¿Qué aprendimos hoy?</h2>
+    <div class="card" style="text-align: left; max-width: 800px; margin: 0 auto;">
+        <ul style="line-height: 2;">
+            <li class="fragment fade-right">A crear <strong>Funciones Reutilizables</strong>, enviarles <code>argumentos</code> y retornar valores.</li>
+            <li class="fragment fade-right">El uso de funciones cortas anónimas: <strong>Lambda</strong>.</li>
+            <li class="fragment fade-right">El asombroso concepto de <strong>Recursión</strong>, y la regla de oro: ¡No olvidar el Caso Base!</li>
+            <li class="fragment fade-right">El inmenso peligro del TLE en recursiones exponenciales O(2ⁿ).</li>
+            <li class="fragment fade-right">El uso de diccionarios o <code>@lru_cache</code> para la <strong>Memoización</strong> O(N).</li>
+            <li class="fragment fade-up" style="color: #facc15; font-weight: bold; margin-top: 15px; text-align: center; list-style: none;">¡Preparados para el reto del laberinto!</li>
+        </ul>
+    </div>
+</section>
+
+<!-- DESAFÍO -->
+<section data-background-gradient="radial-gradient(circle at center, #831843 0%, #0f172a 100%)">
+    <i class="fa-solid fa-route pulse" style="font-size: 4em; color: #ec4899; margin-bottom: 10px;"></i>
+    <h2>Desafío Final: Rutas Óptimas</h2>
+    <div class="card" style="max-width: 1000px; margin: 0 auto; text-align: left; font-size: 0.65em; padding: 20px; max-height: 500px; overflow-y: auto;">
+        <h4 style="color: #ec4899; margin-bottom: 10px;">Enunciado:</h4>
+        <p>Estás en el escalón 0 de una escalera de N escalones. En cada paso puedes subir 1 o 2 escalones. Crea una función recursiva <code>formas(n)</code> que retorne de cuántas formas distintas puedes llegar al escalón N. ¡Usa memoización para evitar TLE!</p>
+        
+        <div class="grid-2" style="margin-top: 15px; gap: 10px;">
+            <div style="background: rgba(0,0,0,0.5); padding: 10px; border-radius: 8px;">
+                <h4 style="color: #4ade80; margin: 0 0 5px 0;">Entrada</h4>
+                <p style="font-family: monospace; color: white; margin: 0;">5</p>
+                <p style="font-size: 0.8em; color: #94a3b8; margin-top: 5px;">(Número de escalones)</p>
+            </div>
+            <div style="background: rgba(0,0,0,0.5); padding: 10px; border-radius: 8px;">
+                <h4 style="color: #facc15; margin: 0 0 5px 0;">Salida</h4>
+                <p style="font-family: monospace; color: white; margin: 0;">8</p>
+                <p style="font-size: 0.8em; color: #94a3b8; margin-top: 5px;">(Formas posibles de subir)</p>
+            </div>
+        </div>
+        <p style="margin-top: 15px; color: #cbd5e1; font-size: 0.8em;">Los casos base son: si n == 0, hay 1 forma (no moverse). Si n &lt; 0, hay 0 formas. Para n &gt; 0: <code>formas(n-1) + formas(n-2)</code>. ¡Usa <code>@lru_cache</code>!</p>
+        <div style="text-align: center; margin-top: 20px;">
+            <span class="badge badge-primary" style="font-size: 1em; padding: 10px 30px;">Tiempo: 60 Minutos</span>
+        </div>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
+<script>
+    Reveal.initialize({
+        width: 1280,
+        height: 800,
+        margin: 0.08,
+        minScale: 0.2,
+        maxScale: 2.0,
+        hash: true,
+        transition: 'slide',
+        backgroundTransition: 'fade',
+        plugins: [ RevealHighlight ]
+    });
+
+    function startTimer(minutes, displayId) {
+        let seconds = minutes * 60;
+        let display = document.getElementById(displayId);
+        let btn = display.nextElementSibling;
+        btn.style.display = 'none';
+        display.style.animation = 'pulse 1s infinite';
+        
+        let interval = setInterval(function () {
+            let m = parseInt(seconds / 60, 10);
+            let s = parseInt(seconds % 60, 10);
+            m = m < 10 ? "0" + m : m;
+            s = s < 10 ? "0" + s : s;
+            display.textContent = m + ":" + s;
+
+            if (--seconds < 0) {
+                clearInterval(interval);
+                display.textContent = "¡TIEMPO!";
+                display.style.color = "#ef4444";
+                display.style.textShadow = "0 0 20px rgba(239,68,68,0.5)";
+                display.style.animation = 'none';
+            }
+        }, 1000);
+    }
+</script>
+</body>
+</html>

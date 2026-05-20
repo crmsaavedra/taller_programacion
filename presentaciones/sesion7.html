@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 7 - Búsqueda y Ordenamiento</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/night.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/monokai.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary: #8b5cf6;
+        --secondary: #ec4899;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --dark-bg: #0f172a;
+        --card-bg: rgba(30, 41, 59, 0.7);
+    }
+    .reveal { font-family: 'Inter', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { font-family: 'Inter', sans-serif; font-weight: 800; text-transform: none; letter-spacing: -1px; }
+    .reveal h1 { font-size: 2.1em; background: linear-gradient(135deg, #fff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .reveal h2 { color: var(--primary); font-size: 1.3em; margin-bottom: 20px; }
+    .reveal h3 { color: var(--secondary); font-size: 0.9em; }
+    .reveal p, .reveal li { font-size: 0.65em; line-height: 1.5; }
+    .reveal code { font-family: 'Fira Code', monospace; }
+    .reveal pre { box-shadow: 0 10px 25px rgba(0,0,0,0.4); border-radius: 8px; border: 1px solid rgba(139, 92, 246, 0.3); }
+    .reveal pre code { padding: 12px; font-size: 0.75em; }
+    
+    /* Layouts */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    
+    /* UI Elements */
+    .card { background: var(--card-bg); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+    .icon-box { font-size: 2.5em; margin-bottom: 10px; color: var(--primary); }
+    .accent { color: var(--secondary); font-weight: 600; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.5em; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .badge-primary { background: var(--primary); color: white; }
+    .badge-success { background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid var(--success); }
+    .badge-danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); border: 1px solid var(--danger); }
+    .badge-warning { background: rgba(245, 158, 11, 0.2); color: var(--warning); border: 1px solid var(--warning); }
+    
+    /* Custom Tables */
+    table.modern { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: 0.7em; }
+    table.modern th { background: transparent; color: var(--text-muted); text-transform: uppercase; font-weight: 600; padding: 8px 15px; border-bottom: 2px solid rgba(255,255,255,0.1); }
+    table.modern td { background: var(--card-bg); padding: 15px; }
+    table.modern td:first-child { border-radius: 8px 0 0 8px; font-family: 'Fira Code'; font-weight: bold; color: var(--primary); }
+    table.modern td:last-child { border-radius: 0 8px 8px 0; }
+
+    /* Floating Animations */
+    .float { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    
+    .pulse { animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- PORTADA -->
+<section data-background-gradient="radial-gradient(circle at center, #064e3b 0%, #0f172a 100%)">
+    <i class="fa-solid fa-arrow-up-wide-short" style="font-size: 6em; color: #10b981; margin-bottom: 20px;"></i>
+    <h1>Búsqueda y <br><span style="color: #10b981;">Ordenamiento</span></h1>
+    <div class="card" style="display: inline-block; padding: 15px 40px; margin-top: 30px;">
+        <h3 style="margin: 0; color: white; font-size: 1.2em;">Sesión 7: <span style="color: #8b5cf6;">Logaritmos al Rescate</span></h3>
+    </div>
+    <p style="margin-top: 40px; color: #94a3b8; font-size: 0.8em;"><i class="fa-solid fa-clock"></i> Semana 7 de 8</p>
+</section>
+
+<!-- MASCOTA: BYTE -->
+<section>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 40px;">
+        <div style="font-size: 8em; color: #10b981; animation: pulse 2s infinite;">
+            <i class="fa-solid fa-user-secret"></i>
+        </div>
+        <div class="card" style="position: relative; padding: 30px; border-radius: 20px; border-left: 5px solid #10b981; text-align: left; max-width: 500px;">
+            <div style="position: absolute; left: -15px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 15px solid transparent; border-bottom: 15px solid transparent; border-right: 15px solid var(--card-bg);"></div>
+            <h3 style="margin: 0 0 10px 0; color: #10b981;">Byte (Modo Detective)</h3>
+            <p style="margin: 0; font-size: 0.9em; font-style: italic;">"Shh... Estoy buscando el algoritmo óptimo. Las listas están desordenadas, pero hoy seremos detectives: ¡ordenaremos el caos y usaremos Búsqueda Binaria para encontrar la aguja en el pajar casi al instante!"</p>
+        </div>
+    </div>
+</section>
+
+<!-- EMOCIONES BYTE -->
+<section>
+    <h2>¿Cómo te sientes hoy?</h2>
+    <p style="color: #94a3b8; margin-bottom: 30px;">Selecciona tu estado de ánimo para comenzar:</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; max-width: 1000px; margin: 0 auto;">
+        
+        <!-- Motivado -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #10b981; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #10b981; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #10b981; box-shadow: 0 0 10px rgba(16,185,129,0.3);">
+                    <i class="fa-solid fa-face-grin-stars fa-bounce" style="font-size: 2.5em; color: #10b981;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Motivado</p>
+        </div>
+
+        <!-- Tranquilo -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #3b82f6; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #3b82f6; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #3b82f6; box-shadow: 0 0 10px rgba(59,130,246,0.3);">
+                    <i class="fa-solid fa-face-smile" style="font-size: 2.5em; color: #3b82f6; animation: pulse 3s infinite;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Tranquilo</p>
+        </div>
+
+        <!-- Confundido -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #facc15; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #facc15; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #facc15; box-shadow: 0 0 10px rgba(250,204,21,0.3);">
+                    <i class="fa-solid fa-face-flushed fa-spin-pulse" style="font-size: 2.5em; color: #facc15;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Confundido</p>
+        </div>
+
+        <!-- Frustrado -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #ef4444; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #ef4444; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #ef4444; box-shadow: 0 0 10px rgba(239,68,68,0.3);">
+                    <i class="fa-solid fa-face-angry fa-shake" style="font-size: 2.5em; color: #ef4444;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Frustrado</p>
+        </div>
+
+        <!-- Ansioso -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #ec4899; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #ec4899; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #ec4899; box-shadow: 0 0 10px rgba(236,72,153,0.3);">
+                    <i class="fa-solid fa-face-grimace fa-beat" style="font-size: 2.5em; color: #ec4899;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Ansioso</p>
+        </div>
+
+        <!-- Sin Energía -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #f97316; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #f97316; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #f97316; box-shadow: 0 0 10px rgba(249,115,22,0.3);">
+                    <i class="fa-solid fa-face-tired fa-fade" style="font-size: 2.5em; color: #f97316;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Sin Energía</p>
+        </div>
+
+        <!-- Mareado -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #a855f7; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #a855f7; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #a855f7; box-shadow: 0 0 10px rgba(168,85,247,0.3);">
+                    <i class="fa-solid fa-face-dizzy fa-flip" style="font-size: 2.5em; color: #a855f7;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Mareado</p>
+        </div>
+
+        <!-- Hiperactivo -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #14b8a6; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #14b8a6; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #14b8a6; box-shadow: 0 0 10px rgba(20,184,166,0.3);">
+                    <i class="fa-solid fa-face-laugh-squint fa-beat-fade" style="font-size: 2.5em; color: #14b8a6;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Hiperactivo</p>
+        </div>
+
+        <!-- Modo Ninja -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #ffffff; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #ffffff; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #ffffff; box-shadow: 0 0 10px rgba(255,255,255,0.3);">
+                    <i class="fa-solid fa-user-ninja" style="font-size: 2.5em; color: #ffffff;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Modo Ninja</p>
+        </div>
+
+        <!-- Error 404 -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #64748b; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #64748b; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #64748b; box-shadow: 0 0 10px rgba(100,116,139,0.3);">
+                    <i class="fa-solid fa-skull-crossbones" style="font-size: 2.5em; color: #94a3b8;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Error 404</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- BÚSQUEDA BINARIA INTRO -->
+<section>
+    <section>
+        <h2>Búsqueda Binaria</h2>
+        <p>¿Cómo buscar una palabra en un diccionario de papel?</p>
+        
+        <div class="grid-2">
+            <ul style="font-size: 0.8em; line-height: 2;">
+                <li class="fragment">No revisas página por página <span style="color: #ef4444;">(Búsqueda Lineal)</span>.</li>
+                <li class="fragment">Abres por la <strong>mitad</strong>.</li>
+                <li class="fragment">Si tu palabra es "menor" alfabéticamente, buscas en la <strong>mitad izquierda</strong>.</li>
+                <li class="fragment">Descartaste el 50% de las páginas en un solo paso.</li>
+            </ul>
+            <div class="card fragment fade-left" style="border-color: #10b981; text-align: center;">
+                <h2 style="margin:0; font-size: 3em; color: #10b981;">O(log N)</h2>
+                <p style="font-size: 0.7em;">En un arreglo de 1,000,000 elementos, la búsqueda binaria lo encuentra en ¡máximo <span class="accent">20 pasos</span>!</p>
+            </div>
+        </div>
+        <p class="fragment accent" style="margin-top: 20px; font-size: 1.2em;">Requisito OBLIGATORIO: El arreglo DEBE estar ordenado.</p>
+    </section>
+
+    <!-- BINARY SEARCH CÓDIGO -->
+    <section>
+        <h2>Implementación (Bajo Nivel)</h2>
+        <pre><code class="python" data-trim data-line-numbers="1-2|3|4-6|7-8|9-10|11">
+            def binary_search(arr, x):
+                lo, hi = 0, len(arr) - 1
+                while lo <= hi:
+                    mid = (lo + hi) // 2
+                    if arr[mid] == x:
+                        return mid      # ¡Encontrado!
+                    elif arr[mid] < x:
+                        lo = mid + 1    # Descartar mitad izquierda
+                    else:
+                        hi = mid - 1    # Descartar mitad derecha
+                return -1               # No existe
+        </code></pre>
+    </section>
+
+    <!-- BISECT -->
+    <section>
+        <h2>El Atajo: <code>bisect</code></h2>
+        <p>En Python ya viene implementado y súper optimizado en la librería estándar.</p>
+        
+        <pre><code class="python" data-trim data-line-numbers="1|3|5-6|8-9">
+            from bisect import bisect_left, bisect_right
+
+            arr = [1, 2, 4, 4, 5, 8]  # Debe estar ordenado
+            
+            print(bisect_left(arr, 4))   # 2 (Índice del primer '4')
+            print(bisect_right(arr, 4))  # 4 (Índice después del último '4')
+            
+            # Truco Pro: ¿Cuántos '4' hay en el arreglo?
+            print(bisect_right(arr, 4) - bisect_left(arr, 4)) # 4 - 2 = 2
+        </code></pre>
+    </section>
+</section>
+
+<!-- DESAFÍO INTERMEDIO -->
+<section data-background-color="#312e81">
+    <h2><i class="fa-solid fa-dumbbell" style="color: #facc15;"></i> Desafío Intermedio</h2>
+    <h3 style="color: white;">Búsqueda Mágica</h3>
+    <div class="card" style="text-align: left;">
+        <p><strong>Contexto:</strong> Tienes un arreglo ordenado y quieres insertar un nuevo elemento manteniendo el orden sin usar <code>.sort()</code>.</p>
+        <p>Dado <code>arr = [10, 20, 30, 40]</code> y <code>x = 25</code>, usa <code>bisect.insort(arr, x)</code> para agregarlo. Luego imprime el arreglo completo.</p>
+        <pre style="margin-top: 15px;"><code class="python" data-trim>
+            import bisect
+            arr = [10, 20, 30, 40]
+            # TODO: Inserta 25 en la posición correcta e imprime arr
+        </code></pre>
+    </div>
+</section>
+
+<!-- ORDENAMIENTO -->
+<section>
+    <section data-background-color="#4c1d95">
+        <i class="fa-solid fa-arrow-down-a-z" style="font-size: 5em; color: #f59e0b; margin-bottom: 20px;"></i>
+        <h2>Ordenamiento Avanzado</h2>
+        <p>sort() hace mucho más que ordenar números.</p>
+    </section>
+
+    <section>
+        <h2>Ordenar por Criterios (key)</h2>
+        <p>¿Qué pasa si queremos ordenar una lista de palabras por su longitud, o tuplas por su segundo elemento?</p>
+        
+        <pre><code class="python" data-trim data-line-numbers="1-3|5-8|10-12">
+            # Ordenar strings por longitud
+            palabras = ["javascript", "go", "python", "c"]
+            palabras.sort(key=len) # ['c', 'go', 'python', 'javascript']
+            
+            # Ordenar tuplas por el SEGUNDO elemento
+            alumnos = [("Ana", 90), ("Luis", 85), ("Zoe", 95)]
+            alumnos.sort(key=lambda x: x[1], reverse=True)
+            # [('Zoe', 95), ('Ana', 90), ('Luis', 85)]
+            
+            # Ordenar por Múltiples Criterios (Nota desc, luego nombre asc)
+            alumnos = [("Ana", 90), ("Luis", 90), ("Zoe", 95)]
+            alumnos.sort(key=lambda x: (-x[1], x[0]))
+        </code></pre>
+    </section>
+</section>
+
+<!-- COFFEE BREAK -->
+<section data-background-gradient="radial-gradient(circle at center, #111827 0%, #000000 100%)">
+    <i class="fa-solid fa-mug-hot pulse" style="font-size: 5em; color: #f59e0b; margin-bottom: 20px;"></i>
+    <h1 style="font-size: 3em;">Coffee Break</h1>
+    <p style="color: #94a3b8; font-size: 1.2em;">La búsqueda binaria requiere mucha concentración. ¡15 minutos libres!</p>
+    <div style="margin-top: 30px;">
+        <div id="timer7" style="font-size: 4em; font-family: 'Fira Code', monospace; color: #10b981; text-shadow: 0 0 20px rgba(16,185,129,0.5);">15:00</div>
+        <button onclick="startTimer(15, 'timer7')" style="margin-top: 20px; padding: 15px 30px; font-size: 1em; background: #8b5cf6; border: none; color: white; border-radius: 8px; cursor: pointer;"><i class="fa-solid fa-play"></i> Iniciar Temporizador</button>
+    </div>
+</section>
+
+<!-- TWO POINTERS -->
+<section>
+    <h2>La Técnica "Two Pointers"</h2>
+    <p>Dos índices que recorren un arreglo a la vez. Muy útil para reducir problemas de O(N²) a O(N).</p>
+    
+    <div class="grid-2">
+        <div class="card" style="border-color: #8b5cf6; font-size: 0.8em; text-align: left;">
+            <p><strong>Ejemplo (Suma K):</strong> Array ordenado. ¿Dos números suman K?</p>
+            <p>1. Puntero izq (<code>lo = 0</code>)</p>
+            <p>2. Puntero der (<code>hi = N-1</code>)</p>
+            <p>Si la suma es mayor a K, bajamos <code>hi</code>. Si es menor, subimos <code>lo</code>.</p>
+        </div>
+        <pre style="margin:0;"><code class="python" data-trim data-line-numbers="1|2|4-9">
+            lo, hi = 0, len(arr) - 1
+            while lo < hi:
+                suma = arr[lo] + arr[hi]
+                if suma == k:
+                    return True
+                elif suma < k:
+                    lo += 1
+                else:
+                    hi -= 1
+        </code></pre>
+    </div>
+</section>
+
+<!-- GREEDY -->
+<section>
+    <h2>Greedy (Algoritmos Voraces)</h2>
+    <p>Toma siempre la <span class="accent">mejor opción local en ese momento</span> y espera que el resultado global sea el óptimo.</p>
+    
+    <div class="card" style="margin-top: 20px; text-align: left;">
+        <h4 style="color: #ec4899; margin:0;"><i class="fa-solid fa-coins"></i> Dar Cambio</h4>
+        <p style="font-size: 0.8em;">Para dar cambio con la mínima cantidad de monedas, siempre usamos la moneda de mayor valor posible primero.</p>
+        <pre style="margin: 10px 0 0 0;"><code class="python" data-trim>
+            cambio = 780
+            monedas = [500, 100, 50, 10, 5, 1]
+            total_monedas = 0
+            
+            for m in monedas:
+                total_monedas += cambio // m
+                cambio %= m
+        </code></pre>
+    </div>
+</section>
+
+<!-- RESUMEN -->
+<section>
+    <h2><i class="fa-solid fa-list-check" style="color: #10b981;"></i> ¿Qué aprendimos hoy?</h2>
+    <div class="card" style="text-align: left; max-width: 800px; margin: 0 auto;">
+        <ul style="line-height: 2;">
+            <li class="fragment fade-right">La maravilla de O(log N) y la <strong>Búsqueda Binaria</strong> para partir problemas a la mitad.</li>
+            <li class="fragment fade-right">A usar el módulo <code>bisect</code> para buscar en una línea de código.</li>
+            <li class="fragment fade-right">Ordenamiento avanzado usando parámetros <code>key</code> con múltiples criterios.</li>
+            <li class="fragment fade-right">La poderosa técnica algorítmica de <strong>Two Pointers</strong>.</li>
+            <li class="fragment fade-right">La filosofía de los Algoritmos Voraces (<strong>Greedy</strong>) usando el problema de las monedas.</li>
+            <li class="fragment fade-up" style="color: #facc15; font-weight: bold; margin-top: 15px; text-align: center; list-style: none;">¡Preparados para armar el Ranking!</li>
+        </ul>
+    </div>
+</section>
+
+<!-- DESAFÍO -->
+<section data-background-gradient="radial-gradient(circle at center, #831843 0%, #0f172a 100%)">
+    <i class="fa-solid fa-ranking-star pulse" style="font-size: 4em; color: #ec4899; margin-bottom: 10px;"></i>
+    <h2>Desafío Final: El Ranking</h2>
+    <div class="card" style="max-width: 1000px; margin: 0 auto; text-align: left; font-size: 0.65em; padding: 20px; max-height: 500px; overflow-y: auto;">
+        <h4 style="color: #ec4899; margin-bottom: 10px;">Enunciado:</h4>
+        <p>Tienes una lista de puntajes históricos ordenados de menor a mayor. Entran N nuevos puntajes, y para cada uno debes imprimir cuántos jugadores tienen un puntaje estrictamente menor. ¡Debes ser ultra rápido (O(log N))!</p>
+        
+        <div class="grid-2" style="margin-top: 15px; gap: 10px;">
+            <div style="background: rgba(0,0,0,0.5); padding: 10px; border-radius: 8px;">
+                <h4 style="color: #4ade80; margin: 0 0 5px 0;">Entrada</h4>
+                <p style="font-family: monospace; color: white; margin: 0;">10 20 20 30 50<br>3<br>5 20 40</p>
+                <p style="font-size: 0.8em; color: #94a3b8; margin-top: 5px;">(Ranking actual, N consultas, consultas)</p>
+            </div>
+            <div style="background: rgba(0,0,0,0.5); padding: 10px; border-radius: 8px;">
+                <h4 style="color: #facc15; margin: 0 0 5px 0;">Salida</h4>
+                <p style="font-family: monospace; color: white; margin: 0;">0<br>1<br>4</p>
+                <p style="font-size: 0.8em; color: #94a3b8; margin-top: 5px;">(Cant. menores para cada consulta)</p>
+            </div>
+        </div>
+        <p style="margin-top: 15px; color: #cbd5e1; font-size: 0.8em;">Usa <code>bisect_left(ranking, x)</code> del módulo <code>bisect</code> para encontrar instantáneamente cuántos números hay menores a <code>x</code>.</p>
+        <div style="text-align: center; margin-top: 20px;">
+            <span class="badge badge-primary" style="font-size: 1em; padding: 10px 30px;">Tiempo: 60 Minutos</span>
+        </div>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
+<script>
+    Reveal.initialize({
+        width: 1280,
+        height: 800,
+        margin: 0.08,
+        minScale: 0.2,
+        maxScale: 2.0,
+        hash: true,
+        transition: 'slide',
+        backgroundTransition: 'fade',
+        plugins: [ RevealHighlight ]
+    });
+
+    function startTimer(minutes, displayId) {
+        let seconds = minutes * 60;
+        let display = document.getElementById(displayId);
+        let btn = display.nextElementSibling;
+        btn.style.display = 'none';
+        display.style.animation = 'pulse 1s infinite';
+        
+        let interval = setInterval(function () {
+            let m = parseInt(seconds / 60, 10);
+            let s = parseInt(seconds % 60, 10);
+            m = m < 10 ? "0" + m : m;
+            s = s < 10 ? "0" + s : s;
+            display.textContent = m + ":" + s;
+
+            if (--seconds < 0) {
+                clearInterval(interval);
+                display.textContent = "¡TIEMPO!";
+                display.style.color = "#ef4444";
+                display.style.textShadow = "0 0 20px rgba(239,68,68,0.5)";
+                display.style.animation = 'none';
+            }
+        }, 1000);
+    }
+</script>
+</body>
+</html>

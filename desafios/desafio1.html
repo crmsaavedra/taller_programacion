@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Desafío 1 - Finanzas Básicas</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; background: #1e1e1e; color: #d4d4d4; padding: 40px; }
+        .problem-box { background: #252526; padding: 30px; border-radius: 10px; border-left: 5px solid #8b5cf6; }
+        h1 { color: #8b5cf6; }
+        .io-box { background: #000; padding: 15px; border-radius: 5px; color: #4af626; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="problem-box">
+        <h1>Problema A: Finanzas Básicas</h1>
+        <p><strong>Contexto:</strong> Te han contratado como desarrollador backend en "FastBank". El sistema actual es muy lento para procesar el libro mayor de los clientes al final del día. Debes escribir un programa que lea el registro de transacciones de un cliente y calcule su saldo final.</p>
+        
+        <h3>Entrada:</h3>
+        <p>La primera línea contiene un número entero <code>N</code> (1 ≤ N ≤ 10^5), el número de transacciones.<br>
+        La segunda línea contiene <code>N</code> números enteros separados por espacio. Los positivos representan depósitos, los negativos representan retiros.</p>
+        
+        <h3>Salida:</h3>
+        <p>Imprime un único número entero: el saldo final.</p>
+        
+        <h3>Ejemplo de Entrada:</h3>
+        <div class="io-box">
+            5<br>
+            1000 -200 500 -100 -50
+        </div>
+        
+        <h3>Ejemplo de Salida:</h3>
+        <div class="io-box">
+            1150
+        </div>
+    </div>
+</body>
+</html>

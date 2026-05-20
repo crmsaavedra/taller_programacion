@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Cap 9: Big O y Estrategia Hackathon</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="estilos.css"></head><body>
+<div class="topbar"><a href="capitulo8.html"><i class="fa-solid fa-arrow-left"></i> Cap anterior</a><span class="title">Capítulo 9 de 9</span><a href="../instructivo.html">Volver al Índice <i class="fa-solid fa-house"></i></a></div>
+<div class="content">
+<h1><i class="fa-solid fa-chess" style="color:var(--primary);"></i> Capítulo 9: Dominio de Big O y Estrategia de Hackathon</h1>
+<p style="font-size:18px;color:#64748b;">Sesión 8. Tabla maestra de complejidad, cheatsheet completo, protocolo ICPC y mentalidad de competencia.</p>
+
+<h2>9.1 La Tabla Maestra de Complejidad</h2>
+<p>Antes de escribir UNA SOLA línea de código, mira el límite N del problema y elige tu algoritmo. Esta tabla te dice exactamente qué complejidad necesitas:</p>
+
+<table><tr><th>Límite de N</th><th>Complejidad Máxima</th><th>Qué algoritmo usar</th><th>Ejemplo</th></tr>
+<tr><td>N ≤ 10</td><td>O(N!) u O(2ⁿ)</td><td>Backtracking, generar todas las permutaciones</td><td>Viajero de comercio</td></tr>
+<tr><td>N ≤ 20-25</td><td>O(2ⁿ)</td><td>Bitmask, subsets exhaustivos</td><td>Mochila con pocos objetos</td></tr>
+<tr><td>N ≤ 100</td><td>O(N³)</td><td>Tres for anidados, Floyd-Warshall</td><td>Caminos mínimos entre todos los pares</td></tr>
+<tr><td>N ≤ 3,000</td><td>O(N²)</td><td>Dos for anidados, comparar cada par</td><td>Fuerza bruta par-a-par</td></tr>
+<tr><td>N ≤ 200,000</td><td>O(N log N)</td><td>sort(), búsqueda binaria, heaps, árboles</td><td>Merge sort, eventos ordenados</td></tr>
+<tr><td>N ≤ 10⁷</td><td>O(N)</td><td>Un solo recorrido, dicts, sets, two pointers</td><td>Two Sum, frecuencias, sliding window</td></tr>
+<tr><td>N &gt; 10⁹</td><td>O(1) u O(log N)</td><td>Fórmula matemática pura o Binary Search</td><td>Gauss, exponenciación rápida</td></tr></table>
+
+<h3>Proceso mental antes de codear</h3>
+<ol>
+    <li><strong>Lee el enunciado</strong> y encuentra el valor máximo de N (ej: "1 ≤ N ≤ 200,000").</li>
+    <li><strong>Mira la tabla:</strong> N = 200,000 → necesitas O(N log N) o mejor.</li>
+    <li><strong>¿Tu idea es O(N²)?</strong> N² = 40,000,000,000. Python hace 10⁷ ops/seg → 4000 segundos. TLE asegurado.</li>
+    <li><strong>Piensa en un mejor algoritmo</strong> antes de tocar el teclado.</li>
+</ol>
+
+<h2>9.2 Cheatsheet Completo de Librerías</h2>
+<pre><code># === IMPORTS ESENCIALES ===
+import sys
+from collections import Counter, defaultdict, deque
+from bisect import bisect_left, bisect_right, insort
+from functools import lru_cache
+from itertools import permutations, combinations
+from math import gcd, sqrt, ceil, floor, log2, inf
+
+# === I/O VELOZ ===
+input = sys.stdin.readline
+sys.setrecursionlimit(200000)
+
+# === LECTURA ESTÁNDAR ===
+n = int(input())
+arr = list(map(int, input().split()))
+
+# === PATRONES DE UNA LÍNEA ===
+# Frecuencias
+freq = Counter(arr)
+
+# Eliminar duplicados
+unicos = list(set(arr))
+
+# Buscar en ordenado
+idx = bisect_left(sorted_arr, x)
+
+# Recursión con caché
+@lru_cache(maxsize=None)
+def dp(estado): ...
+
+# Máximo y mínimo
+print(max(arr))
+print(min(arr))
+print(sum(arr))
+
+# Ordenar por criterio
+arr.sort(key=lambda x: -x)  # Descendente</code></pre>
+
+<h2>9.3 Patrones Rápidos de Referencia</h2>
+
+<div class="box">
+<h4>Leer N y arreglo</h4>
+<pre><code>n = int(input())
+arr = list(map(int, input().split()))</code></pre>
+</div>
+
+<div class="box">
+<h4>Frecuencia de elementos</h4>
+<pre><code>from collections import Counter
+freq = Counter(arr)
+mas_comun = freq.most_common(1)[0]  # (elemento, frecuencia)</code></pre>
+</div>
+
+<div class="box">
+<h4>Two Sum con diccionario O(N)</h4>
+<pre><code>vistos = {}
+for num in arr:
+    comp = k - num
+    if comp in vistos:
+        print(f"{comp} + {num} = {k}")
+        break
+    vistos[num] = True</code></pre>
+</div>
+
+<div class="box">
+<h4>Binary Search con bisect</h4>
+<pre><code>from bisect import bisect_left
+arr.sort()
+idx = bisect_left(arr, x)
+existe = idx < len(arr) and arr[idx] == x</code></pre>
+</div>
+
+<div class="box">
+<h4>Recursión memoizada</h4>
+<pre><code>from functools import lru_cache
+@lru_cache(maxsize=None)
+def dp(n):
+    if n <= 1: return n
+    return dp(n-1) + dp(n-2)</code></pre>
+</div>
+
+<h2>9.4 Protocolo ICPC: Las 3 Fases de la Hackathon</h2>
+
+<div class="box">
+<h4>Fase 1: Reconocimiento (Primeros 10-15 min)</h4>
+<ul>
+    <li><strong>No abran el editor de código.</strong> Lean TODOS los problemas.</li>
+    <li>Clasifiquen cada problema: Fácil / Medio / Difícil.</li>
+    <li>Miren el Scoreboard en tiempo real: el problema que otros equipos resuelven primero es el más fácil. Ataquen ese.</li>
+    <li>Anoten en papel los límites de N de cada problema y la complejidad que necesitan.</li>
+</ul>
+</div>
+
+<div class="box">
+<h4>Fase 2: Ejecución Táctica</h4>
+<ul>
+    <li><strong>Resuelvan los fáciles PRIMERO</strong> (generalmente A y B). Cada AC temprano sube la moral del equipo.</li>
+    <li>Antes de codear, <strong>dibuja el Test Case del ejemplo en papel.</strong> Traza tu algoritmo manualmente. Si no funciona en papel, no lo codees.</li>
+    <li>El <strong>piloto escribe</strong>, el <strong>copiloto piensa en edge cases</strong> y revisa lógica.</li>
+    <li>Pregúntense siempre: ¿N acepta negativos? ¿Puede ser 0? ¿Los números caben en un int? (En Python sí, pero verifica la lógica).</li>
+</ul>
+</div>
+
+<div class="box">
+<h4>Fase 3: Crisis y Debugging</h4>
+<ul>
+    <li>Si llevas <strong>30 minutos atascado</strong> con WA, <strong>levanta las manos del teclado</strong>.</li>
+    <li><strong>Técnica del Rubber Duck (Pato de Goma):</strong> El programador le explica EN VOZ ALTA, línea por línea, lo que el código REALMENTE hace (no lo que "debería" hacer). Descubrirás el bug el 90% de las veces.</li>
+    <li>Imprime variables intermedias con <code>print()</code> para ver exactamente dónde se rompe la lógica. <strong>¡Recuerda borrarlos antes de enviar!</strong></li>
+    <li>Si un problema te tiene hundido, <strong>abandónalo y ve a otro</strong>. Tu cerebro procesa en background. Cuando vuelvas, puede que la solución aparezca sola.</li>
+</ul>
+</div>
+
+<h2>9.5 Reglas de la Competencia</h2>
+<table><tr><th>Regla</th><th>Detalle</th></tr>
+<tr><td>Equipos</td><td>2-3 personas por equipo</td></tr>
+<tr><td>Duración</td><td>2 horas de competencia oficial</td></tr>
+<tr><td>Puntuación</td><td>Cada problema AC suma 1 punto</td></tr>
+<tr><td>Desempate</td><td>El equipo con menor tiempo acumulado gana</td></tr>
+<tr><td>Penalización</td><td>Cada WA añade 20 min virtuales al tiempo de ese problema</td></tr>
+<tr><td>Recursos</td><td>Pueden usar Google y este manual</td></tr></table>
+
+<h2>9.6 Mentalidad del Competidor</h2>
+<ul>
+    <li><strong>No te frustres con un WA.</strong> Significa que tu lógica tiene un hueco. Busca el edge case.</li>
+    <li><strong>Un TLE no es un bug, es una señal.</strong> Tu algoritmo necesita un rediseño fundamental, no un parche.</li>
+    <li><strong>Lee el enunciado 3 veces.</strong> El 50% de los WA vienen de malinterpretar el problema.</li>
+    <li><strong>Prueba con los extremos:</strong> N=0, N=1, números negativos, arrays de un elemento, todos los elementos iguales.</li>
+    <li><strong>Escribe código limpio.</strong> En competencia, el debugging es tu mayor enemigo. Un código desordenado es un código con bugs ocultos.</li>
+</ul>
+
+<div class="alert alert-success"><i class="fa-solid fa-trophy"></i>
+<div><strong>"El código perfecto no existe, pero el Accepted sí."</strong><br>
+Resolver problemas bajo presión es un logro gigantesco. Cada WA es una lección. Cada TLE te obliga a pensar más inteligentemente. ¡Feliz Programación Competitiva!</div></div>
+
+<p style="text-align:center;color:var(--primary);font-weight:bold;font-size:22px;margin-top:40px;">"Talk is cheap. Show me the code."<br><span style="font-size:14px;color:#64748b;">— Linus Torvalds</span></p>
+
+<div class="nav-bottom">
+    <a href="capitulo8.html"><i class="fa-solid fa-arrow-left"></i> Cap 8</a>
+    <a href="../instructivo.html"><i class="fa-solid fa-house"></i> Volver al Índice</a>
+</div>
+</div></body></html>

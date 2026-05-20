@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Cap 1: Introducción a CP</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="estilos.css"></head><body>
+<div class="topbar"><a href="../instructivo.html"><i class="fa-solid fa-arrow-left"></i> Volver al Índice</a><span class="title">Capítulo 1 de 9</span><a href="capitulo2.html">Siguiente <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="content">
+
+<h1><i class="fa-solid fa-trophy" style="color:var(--primary);"></i> Capítulo 1: Introducción a la Programación Competitiva</h1>
+<p style="font-size:18px;color:#64748b;">Sesión 1 — Primera parte. Todo sobre el deporte, los jueces, print(), variables, tipos y operadores.</p>
+
+<h2>1.1 ¿Qué es la Programación Competitiva (CP)?</h2>
+<p>La Programación Competitiva es un <strong>deporte intelectual</strong> donde individuos o equipos resuelven problemas algorítmicos bajo presión de tiempo. No se trata de hacer sitios web ni apps: se trata de resolver problemas matemáticos y lógicos con código puro.</p>
+<p>Imagina que te dan este enunciado: <em>"Dado un arreglo de N números, encuentra la suma de todos los números pares."</em> Tu trabajo es escribir un programa que lea los datos, procese la lógica y produzca la respuesta correcta. Fácil, ¿verdad? Ahora imagina que N puede ser hasta 10 millones, y tu programa tiene solo 1 segundo para terminar. Ahí es donde la cosa se pone interesante.</p>
+
+<p>El objetivo de todo programa en CP es cumplir tres condiciones simultáneamente:</p>
+<ol>
+    <li><strong>Corrección:</strong> El programa debe producir la respuesta exacta para TODAS las entradas posibles, no solo las que tú probaste. Esto incluye entradas extremas como N=0, N=1, o números negativos.</li>
+    <li><strong>Eficiencia:</strong> El programa debe terminar dentro de un límite de tiempo estricto (generalmente entre 1 y 3 segundos). Un algoritmo lento, aunque sea correcto, será rechazado.</li>
+    <li><strong>Velocidad de escritura:</strong> En una competencia real tienes entre 2 y 5 horas para resolver entre 5 y 12 problemas. Cada minuto cuenta. Por eso los competidores usan atajos, plantillas y conocen las librerías de memoria.</li>
+</ol>
+
+<h3>¿Por qué debería importarte?</h3>
+<p>Hay tres razones prácticas y poderosas:</p>
+<ul>
+    <li><strong>Entrevistas de trabajo:</strong> Google, Meta (Facebook), Amazon, Microsoft y Apple usan problemas de estilo CP en sus entrevistas técnicas. Si puedes resolver un "Medium" de LeetCode en 20 minutos, estás en el top 5% de candidatos globales.</li>
+    <li><strong>Olimpiadas:</strong> La IOI (International Olympiad in Informatics) y la ICPC (International Collegiate Programming Contest) son las competencias más prestigiosas. Chile participa en la OCI (Olimpiada Chilena de Informática).</li>
+    <li><strong>Tu cerebro se vuelve más fuerte:</strong> La CP entrena el pensamiento abstracto, la resolución de problemas bajo presión y la capacidad de descomponer un problema grande en partes pequeñas.</li>
+</ul>
+
+<h2>1.2 El Flujo Completo: Tú vs. El Juez Virtual</h2>
+<p>En la programación normal, tú ejecutas tu programa, ves el resultado en pantalla y decides si está bien o mal. En CP, un robot llamado <strong>Juez Virtual</strong> (Online Judge) evalúa tu código automáticamente.</p>
+
+<p>El flujo siempre sigue estos 7 pasos:</p>
+<ol>
+    <li><strong>Lees el enunciado:</strong> Te dicen qué datos recibes (Input) y qué debes imprimir (Output). Siempre hay ejemplos con entradas y salidas esperadas.</li>
+    <li><strong>Analizas los límites:</strong> El enunciado te dice el rango máximo de N (ej: "1 ≤ N ≤ 100,000"). Este número define qué tan eficiente debe ser tu algoritmo.</li>
+    <li><strong>Diseñas un algoritmo:</strong> Idealmente en papel o en tu mente, antes de tocar el teclado.</li>
+    <li><strong>Escribes el código:</strong> En Python (u otro lenguaje permitido).</li>
+    <li><strong>Pruebas con los ejemplos del enunciado:</strong> Si tu código no pasa ni siquiera el ejemplo, no lo envíes.</li>
+    <li><strong>Envías al Juez:</strong> El Juez alimenta tu programa con decenas o cientos de <em>Test Cases</em> ocultos que tú no puedes ver.</li>
+    <li><strong>Recibes un veredicto:</strong> El Juez te dice si tu código pasó o no, y por qué falló.</li>
+</ol>
+
+<div class="alert alert-info"><i class="fa-solid fa-eye-slash"></i>
+<div><strong>Los Test Cases son secretos:</strong> El Juez tiene archivos de texto con entradas y salidas esperadas que tú nunca verás. Tu código debe ser tan robusto que funcione para cualquier entrada válida, no solo para los 2-3 ejemplos que te muestran.</div></div>
+
+<h2>1.3 Los Veredictos del Juez (en profundidad)</h2>
+<p>Cuando envías tu código, recibes una de estas siglas. Cada una te dice algo distinto sobre <em>qué tipo de error</em> cometiste:</p>
+
+<h3><span class="tag tag-green">AC — Accepted</span></h3>
+<p>Tu código produjo la salida correcta para TODOS los test cases, dentro del tiempo y memoria permitidos. Es el único veredicto que suma puntos. Cuando ves un AC, significa que tu algoritmo es correcto Y eficiente. ¡Celebra!</p>
+
+<h3><span class="tag tag-red">WA — Wrong Answer</span></h3>
+<p>Tu código se ejecutó sin errores, no crasheó, no fue lento... pero imprimió un resultado incorrecto para al menos un test case. Las causas más comunes son:</p>
+<ul>
+    <li>Usar <code>&gt;</code> cuando debías usar <code>&gt;=</code> (off-by-one error).</li>
+    <li>No considerar un edge case: ¿qué pasa si N=0? ¿Si el arreglo tiene un solo elemento? ¿Si todos los números son negativos?</li>
+    <li>Imprimir texto adicional que no te pidieron (ej: <code>"Resultado: 42"</code> en vez de solo <code>42</code>).</li>
+    <li>Un error en la fórmula matemática.</li>
+    <li>Olvidar un salto de línea al final, o agregar un espacio de más.</li>
+</ul>
+
+<h3><span class="tag tag-yellow">TLE — Time Limit Exceeded</span></h3>
+<p>Tu código fue abortado a la fuerza por el servidor porque tardó demasiado. Esto <strong>no es un bug</strong>, es un problema de <em>diseño algorítmico</em>. Tu solución probablemente funciona, pero es demasiado lenta para los tamaños de entrada que el Juez usa.</p>
+<p>Ejemplo típico: el problema dice que N puede ser hasta 200,000. Tu solución usa dos ciclos for anidados, lo que da O(N²) = 40,000,000,000 operaciones. Python ejecuta ~10⁷ ops/seg, así que tomaría ~4000 segundos. El límite es 1 segundo. TLE inevitable.</p>
+<p><strong>Solución:</strong> Necesitas un algoritmo más inteligente. Típicamente pasar de O(N²) a O(N log N) o O(N).</p>
+
+<h3><span class="tag tag-purple">RTE — Runtime Error</span></h3>
+<p>Tu programa "crasheó" durante la ejecución. Los errores más comunes en Python:</p>
+<ul>
+    <li><code>ZeroDivisionError</code>: Dividiste por cero. Siempre verifica antes: <code>if denominador != 0:</code></li>
+    <li><code>IndexError</code>: Accediste a <code>lista[5]</code> cuando la lista tiene solo 3 elementos. Verifica con <code>len(lista)</code>.</li>
+    <li><code>RecursionError</code>: Tu función recursiva se llamó más de 1000 veces. Usa <code>sys.setrecursionlimit(200000)</code>.</li>
+    <li><code>ValueError</code>: Intentaste convertir texto a número pero el texto no era un número válido.</li>
+</ul>
+
+<h3><span class="tag tag-purple">MLE — Memory Limit Exceeded</span></h3>
+<p>Consumiste demasiada RAM. Ejemplo: crear una lista de 10⁸ elementos en Python consume ~800MB de RAM, excediendo el límite típico de 256MB.</p>
+
+<h2>1.4 Tu Primer Programa: print()</h2>
+<p>La función <code>print()</code> es tu <strong>única forma de comunicarte con el Juez</strong>. El Juez no ve tu pantalla, no lee tus variables internas, no ve tus comentarios. Solo lee lo que imprimes en la salida estándar (stdout).</p>
+
+<pre><code># Imprimir un texto literal
+print("¡Hola, Hackathon!")
+
+# Imprimir un número (no necesita comillas)
+print(42)
+
+# Imprimir el resultado de una operación matemática
+print(10 + 5)       # Imprime: 15
+print(2 ** 10)      # Imprime: 1024
+
+# Imprimir múltiples valores (se separan con espacio automáticamente)
+print("Tengo", 15, "años")  # Imprime: Tengo 15 años
+
+# Cambiar el separador
+print(1, 2, 3, sep="-")     # Imprime: 1-2-3
+
+# Imprimir sin salto de línea al final
+print("Hola", end=" ")
+print("Mundo")               # Imprime: Hola Mundo (en una sola línea)</code></pre>
+
+<div class="alert alert-danger"><i class="fa-solid fa-triangle-exclamation"></i>
+<div><strong>Error mortal:</strong> El Juez compara tu salida carácter por carácter con la respuesta esperada. Si el problema pide imprimir <code>15</code> y tú imprimes <code>El resultado es 15</code>, recibirás WA. No agregues texto decorativo. Solo imprime exactamente lo que te piden.</div></div>
+
+<h2>1.5 Variables y Tipos de Datos</h2>
+<p>Una variable es un "nombre" que le asignas a un dato para poder reutilizarlo. En Python no necesitas declarar el tipo (como en C++ con <code>int x = 5;</code>). Python lo infiere automáticamente al momento de la asignación.</p>
+
+<h3>Enteros (int)</h3>
+<p>Números sin decimales. En Python tienen <strong>precisión arbitraria</strong>: pueden ser tan grandes como quieras sin sufrir Integer Overflow (cosa que sí pasa en C++ y Java donde un int de 32 bits colapsa al superar 2,147,483,647).</p>
+<pre><code>edad = 16
+puntos = 1500
+grande = 10**100  # Un googol. En C++ esto crashearía. En Python funciona perfecto.
+negativo = -42</code></pre>
+
+<h3>Flotantes (float)</h3>
+<p>Números con decimales. Internamente se almacenan en formato IEEE 754 de doble precisión (64 bits), lo que significa que tienen una precisión de ~15 dígitos significativos. ¡Cuidado con las comparaciones!</p>
+<pre><code>altura = 1.75
+pi = 3.14159265358979
+
+# PELIGRO: Los floats son imprecisos
+print(0.1 + 0.2)  # Imprime: 0.30000000000000004 (no exactamente 0.3)
+# Por eso en CP, cuando se trabaja con decimales, se suelen comparar con un epsilon:
+# abs(a - b) < 1e-9</code></pre>
+
+<h3>Strings (str)</h3>
+<p>Cadenas de texto encerradas en comillas simples o dobles (son intercambiables).</p>
+<pre><code>nombre = "Alpha"
+mensaje = 'Hola mundo'
+vacio = ""
+largo = "Python es genial para CP por su sintaxis limpia"</code></pre>
+
+<h3>Booleanos (bool)</h3>
+<p>Solo dos valores posibles: <code>True</code> (verdadero) o <code>False</code> (falso). Son el resultado de toda comparación.</p>
+<pre><code>clasificado = True
+eliminado = False
+es_par = (10 % 2 == 0)  # True</code></pre>
+
+<h2>1.6 Operadores Matemáticos (en profundidad)</h2>
+
+<table><tr><th>Operador</th><th>Nombre</th><th>Ejemplo</th><th>Resultado</th><th>Uso en CP</th></tr>
+<tr><td><code>+</code></td><td>Suma</td><td><code>3 + 4</code></td><td><code>7</code></td><td>Acumuladores, sumas totales</td></tr>
+<tr><td><code>-</code></td><td>Resta</td><td><code>10 - 3</code></td><td><code>7</code></td><td>Diferencias, distancias</td></tr>
+<tr><td><code>*</code></td><td>Multiplicación</td><td><code>5 * 6</code></td><td><code>30</code></td><td>Áreas, combinaciones</td></tr>
+<tr><td><code>/</code></td><td>División Real</td><td><code>7 / 2</code></td><td><code>3.5</code></td><td>⚠️ Siempre retorna float</td></tr>
+<tr><td><code>//</code></td><td>División Entera</td><td><code>7 // 2</code></td><td><code>3</code></td><td>Índices, mitades, Búsq. Binaria</td></tr>
+<tr><td><code>%</code></td><td>Módulo</td><td><code>7 % 2</code></td><td><code>1</code></td><td>Paridad, ciclos, respuestas mod</td></tr>
+<tr><td><code>**</code></td><td>Potencia</td><td><code>2 ** 10</code></td><td><code>1024</code></td><td>Exponenciación rápida</td></tr></table>
+
+<h3>La división entera (//) en detalle</h3>
+<p><code>//</code> trunca el resultado hacia <strong>abajo</strong> (hacia menos infinito), no hacia cero. Esto es importante con negativos:</p>
+<pre><code>print(7 // 2)    # 3  (normal)
+print(-7 // 2)   # -4 (NO -3, porque trunca hacia abajo)
+print(7 // -2)   # -4</code></pre>
+
+<div class="alert alert-warn"><i class="fa-solid fa-divide"></i>
+<div><strong>Regla de oro:</strong> <code>/</code> SIEMPRE devuelve float, incluso si la división es exacta: <code>6 / 2</code> da <code>3.0</code>. Los índices de listas no aceptan floats. Para cálculos de índices usa SIEMPRE <code>//</code>.</div></div>
+
+<h3>El módulo (%) — Usos reales</h3>
+<ol>
+    <li><strong>Paridad:</strong> <code>x % 2 == 0</code> → par. <code>x % 2 == 1</code> → impar.</li>
+    <li><strong>Divisibilidad:</strong> <code>x % 3 == 0</code> → x es divisible por 3.</li>
+    <li><strong>Extraer dígitos:</strong> <code>12345 % 10</code> da <code>5</code> (último dígito). <code>12345 // 10</code> da <code>1234</code> (quita el último dígito).</li>
+    <li><strong>Ciclos (relojes, días):</strong> Si hoy es Lunes (1) y quieres saber qué día será en 100 días: <code>(1 + 100) % 7 = 3</code> → Miércoles.</li>
+    <li><strong>Respuestas enormes:</strong> Muchos problemas piden "la respuesta módulo 10⁹+7". Aplicas <code>% 1000000007</code> en cada operación para evitar números astronómicos.</li>
+</ol>
+
+<pre><code># Extraer todos los dígitos de un número
+n = 54321
+while n > 0:
+    digito = n % 10    # Último dígito
+    print(digito)      # 1, 2, 3, 4, 5
+    n = n // 10        # Quitar último dígito</code></pre>
+
+<h3>Funciones matemáticas útiles</h3>
+<pre><code>print(abs(-5))     # 5 (valor absoluto)
+print(max(3, 7))   # 7
+print(min(3, 7))   # 3
+print(pow(2, 10))  # 1024 (equivale a 2**10)
+
+# Con la librería math
+from math import sqrt, ceil, floor, gcd, log2
+print(sqrt(16))    # 4.0
+print(ceil(3.2))   # 4 (redondea hacia arriba)
+print(floor(3.8))  # 3 (redondea hacia abajo)
+print(gcd(12, 8))  # 4 (máximo común divisor)
+print(log2(1024))  # 10.0</code></pre>
+
+<div class="nav-bottom">
+    <a href="../instructivo.html"><i class="fa-solid fa-house"></i> Índice</a>
+    <a href="capitulo2.html">Cap 2: I/O <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</div></body></html>

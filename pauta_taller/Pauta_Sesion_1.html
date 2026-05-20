@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pauta Sesión 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; padding: 40px; background: #f8fafc; color: #334155; }
+        .container { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 900px; margin: 0 auto; }
+        h2 { color: #8b5cf6; border-bottom: 2px solid #8b5cf6; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #cbd5e1; padding: 15px; text-align: left; }
+        th { background: #1e293b; color: white; }
+        .logrado { background: #dcfce7; color: #166534; font-weight: bold; }
+        .medio { background: #fef08a; color: #854d0e; }
+        .nologrado { background: #fee2e2; color: #991b1b; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 8px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Pauta y Rúbrica - Sesión 1: Finanzas Básicas</h2>
+        <p><strong>Objetivo:</strong> Evaluar la capacidad de leer un arreglo de enteros, procesarlos en un ciclo y manejar sumatorias (Acumuladores).</p>
+        
+        <table>
+            <tr>
+                <th>Criterio a Evaluar</th>
+                <th class="logrado">Logrado (3 pts)</th>
+                <th class="medio">Medianamente Logrado (2 pts)</th>
+                <th class="nologrado">No Logrado (0 pts)</th>
+            </tr>
+            <tr>
+                <td><strong>I/O Eficiente</strong></td>
+                <td>Usa <code>input().split()</code> y un mapeo o lista por comprensión.</td>
+                <td>Usa <code>input()</code> dentro de un ciclo ineficiente.</td>
+                <td>No logra leer la entrada.</td>
+            </tr>
+            <tr>
+                <td><strong>Acumulador</strong></td>
+                <td>Suma correctamente todos los elementos, incluyendo negativos.</td>
+                <td>Ignora los negativos o no los procesa bien.</td>
+                <td>Falla al intentar sumar o no usa acumuladores.</td>
+            </tr>
+        </table>
+
+        <h3>Solución Esperada (Python)</h3>
+<pre><code>import sys
+def solve():
+    input_data = sys.stdin.read().split()
+    if not input_data: return
+    n = int(input_data[0])
+    saldo = 0
+    for i in range(1, n + 1):
+        saldo += int(input_data[i])
+    print(saldo)
+
+if __name__ == "__main__":
+    solve()</code></pre>
+    </div>
+</body>
+</html>

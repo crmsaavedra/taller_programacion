@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Cap 5: Strings, Listas y Slicing</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="estilos.css"></head><body>
+<div class="topbar"><a href="capitulo4.html"><i class="fa-solid fa-arrow-left"></i> Cap anterior</a><span class="title">Capítulo 5 de 9</span><a href="capitulo6.html">Siguiente <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="content">
+<h1><i class="fa-solid fa-font" style="color:var(--primary);"></i> Capítulo 5: Strings, Listas y Slicing</h1>
+<p style="font-size:18px;color:#64748b;">Sesiones 3-4. Strings inmutables, slicing, ASCII/ord/chr, cifrado César, listas, métodos, list comprehensions, matrices 2D.</p>
+
+<h2>5.1 Strings: arreglos inmutables de caracteres</h2>
+<p>Un string es una secuencia ordenada de caracteres. Puedes acceder a cada carácter por su índice (posición), pero <strong>NO puedes modificarlo</strong> directamente. Los strings en Python son <em>inmutables</em>.</p>
+
+<pre><code>s = "Python"
+print(s[0])    # 'P' (primer carácter, índice 0)
+print(s[1])    # 'y'
+print(s[-1])   # 'n' (último carácter)
+print(s[-2])   # 'o' (penúltimo)
+print(len(s))  # 6 (cantidad de caracteres)
+
+# ESTO DA ERROR — los strings son inmutables:
+# s[0] = "J"  → TypeError
+
+# Para "modificar", creas uno nuevo usando concatenación:
+s = "J" + s[1:]  # "Jython" (un string completamente nuevo)</code></pre>
+
+<h2>5.2 Slicing (Rebanado) en profundidad</h2>
+<p>El slicing te permite extraer sub-secuencias de strings y listas. Sintaxis: <code>secuencia[inicio : fin : paso]</code>. El <code>fin</code> es siempre <strong>exclusivo</strong> (no se incluye).</p>
+
+<pre><code>s = "PROGRAMACION"
+#    P R O G R A M A C I O  N
+#    0 1 2 3 4 5 6 7 8 9 10 11
+
+print(s[0:4])    # "PROG" (desde 0 hasta 3)
+print(s[4:])     # "RAMACION" (desde 4 hasta el final)
+print(s[:4])     # "PROG" (desde el inicio hasta 3)
+print(s[-3:])    # "ION" (últimos 3 caracteres)
+print(s[::2])    # "PORMCIN" (todos, saltando de 2 en 2)
+print(s[::-1])   # "NOICAMARGORP" (invertido)
+print(s[2:8:2])  # "ORA" (desde 2 hasta 7, saltando de 2)</code></pre>
+
+<p>El slicing funciona exactamente igual con listas:</p>
+<pre><code>a = [10, 20, 30, 40, 50, 60, 70]
+print(a[2:5])    # [30, 40, 50]
+print(a[::-1])   # [70, 60, 50, 40, 30, 20, 10]
+print(a[::3])    # [10, 40, 70]</code></pre>
+
+<h2>5.3 ASCII: ord() y chr()</h2>
+<p>Las computadoras no entienden letras directamente; entienden números binarios. El estándar <strong>ASCII</strong> asigna un número a cada carácter. Conocer esta tabla es esencial para problemas de criptografía y manipulación de caracteres.</p>
+
+<table><tr><th>Rango</th><th>Caracteres</th><th>Códigos ASCII</th></tr>
+<tr><td>Mayúsculas</td><td>A-Z</td><td>65-90</td></tr>
+<tr><td>Minúsculas</td><td>a-z</td><td>97-122</td></tr>
+<tr><td>Dígitos</td><td>0-9</td><td>48-57</td></tr></table>
+
+<pre><code># ord() — Carácter a Número
+print(ord('A'))  # 65
+print(ord('Z'))  # 90
+print(ord('a'))  # 97
+print(ord('0'))  # 48
+
+# chr() — Número a Carácter
+print(chr(65))   # 'A'
+print(chr(90))   # 'Z'
+print(chr(97))   # 'a'
+
+# Posición en el abecedario (0-indexed):
+letra = 'D'
+posicion = ord(letra) - ord('A')  # 68 - 65 = 3 (D es la cuarta letra)
+
+# Distancia entre mayúsculas y minúsculas:
+print(ord('a') - ord('A'))  # 32 (siempre 32)</code></pre>
+
+<h3>Cifrado César completo</h3>
+<p>Desplazar cada letra K posiciones en el abecedario. Si se pasa de la Z, vuelve a la A (efecto circular usando módulo).</p>
+<pre><code>def cifrar_cesar(texto, k):
+    resultado = ""
+    for c in texto:
+        if c.isupper():
+            base = ord('A')
+            nuevo = (ord(c) - base + k) % 26  # % 26 para el efecto circular
+            resultado += chr(nuevo + base)
+        elif c.islower():
+            base = ord('a')
+            nuevo = (ord(c) - base + k) % 26
+            resultado += chr(nuevo + base)
+        else:
+            resultado += c  # Espacios, puntos, etc. no se cifran
+    return resultado
+
+print(cifrar_cesar("HOLA MUNDO", 3))   # "KROD PXQGR"
+print(cifrar_cesar("XYZ", 3))          # "ABC" (la X+3=A por el módulo)</code></pre>
+
+<h2>5.4 Métodos de Strings</h2>
+<table><tr><th>Método</th><th>Descripción</th><th>Ejemplo</th></tr>
+<tr><td><code>.lower()</code></td><td>Todo a minúsculas</td><td><code>"HoLa".lower()</code> → <code>"hola"</code></td></tr>
+<tr><td><code>.upper()</code></td><td>Todo a mayúsculas</td><td><code>"hola".upper()</code> → <code>"HOLA"</code></td></tr>
+<tr><td><code>.strip()</code></td><td>Quita espacios de los extremos</td><td><code>" hi ".strip()</code> → <code>"hi"</code></td></tr>
+<tr><td><code>.count(x)</code></td><td>Cuenta apariciones de x</td><td><code>"banana".count("a")</code> → <code>3</code></td></tr>
+<tr><td><code>.replace(a,b)</code></td><td>Reemplaza todas las a por b</td><td><code>"hola".replace("o","0")</code> → <code>"h0la"</code></td></tr>
+<tr><td><code>.find(x)</code></td><td>Índice de primera aparición (-1 si no existe)</td><td><code>"hola".find("l")</code> → <code>2</code></td></tr>
+<tr><td><code>.isalpha()</code></td><td>¿Todo son letras?</td><td><code>"abc".isalpha()</code> → <code>True</code></td></tr>
+<tr><td><code>.isdigit()</code></td><td>¿Todo son dígitos?</td><td><code>"123".isdigit()</code> → <code>True</code></td></tr>
+<tr><td><code>.join(lista)</code></td><td>Une elementos con separador</td><td><code>" ".join(["a","b","c"])</code> → <code>"a b c"</code></td></tr></table>
+
+<h3>Ejemplo CP: Palíndromo</h3>
+<pre><code>palabra = input().lower().replace(" ", "")
+if palabra == palabra[::-1]:
+    print("SI")
+else:
+    print("NO")
+# "Anita lava la tina" → "anitalavalatina" → invertido es igual → SI</code></pre>
+
+<h2>5.5 Listas: Creación, Acceso y Métodos</h2>
+<p>Las listas son colecciones ordenadas y <strong>mutables</strong> (puedes modificarlas). Son el caballo de batalla de CP.</p>
+
+<pre><code>nums = [10, 20, 30, 40, 50]
+print(nums[0])   # 10 (primer elemento)
+print(nums[-1])  # 50 (último)
+nums[2] = 99     # Modificar: [10, 20, 99, 40, 50]
+print(len(nums)) # 5</code></pre>
+
+<table><tr><th>Método</th><th>Velocidad</th><th>Descripción</th></tr>
+<tr><td><code>.append(x)</code></td><td style="color:var(--green);">O(1)</td><td>Agrega x al FINAL de la lista</td></tr>
+<tr><td><code>.pop()</code></td><td style="color:var(--green);">O(1)</td><td>Saca y retorna el ÚLTIMO elemento</td></tr>
+<tr><td><code>.pop(i)</code></td><td style="color:var(--red);">O(N)</td><td>Saca el elemento en posición i (lento, mueve todo)</td></tr>
+<tr><td><code>.insert(i, x)</code></td><td style="color:var(--red);">O(N)</td><td>Inserta x en posición i (lento, mueve todo)</td></tr>
+<tr><td><code>.sort()</code></td><td style="color:var(--yellow);">O(N log N)</td><td>Ordena de menor a mayor in-place</td></tr>
+<tr><td><code>.reverse()</code></td><td style="color:var(--yellow);">O(N)</td><td>Invierte la lista in-place</td></tr>
+<tr><td><code>x in lista</code></td><td style="color:var(--red);">O(N)</td><td>Busca x recorriendo toda la lista</td></tr></table>
+
+<div class="alert alert-danger"><i class="fa-solid fa-skull-crossbones"></i>
+<div><strong>La muerte por insert(0, x):</strong> Agregar al final con <code>.append(x)</code> es O(1) (instantáneo). Pero insertar al inicio con <code>.insert(0, x)</code> obliga a Python a mover TODOS los elementos una posición para hacer espacio. Si tienes 1 millón de elementos, esto es 1 millón de movimientos. ¡Es O(N) y destruirá tu tiempo!</div></div>
+
+<h2>5.6 List Comprehensions</h2>
+<p>Forma compacta, elegante y <strong>más rápida</strong> de crear listas (se ejecuta en C internamente).</p>
+<pre><code># Forma clásica (más lenta):
+cuadrados = []
+for x in range(1, 11):
+    cuadrados.append(x**2)
+
+# List Comprehension (más rápida y limpia):
+cuadrados = [x**2 for x in range(1, 11)]
+# [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+
+# Con filtro (solo pares):
+pares = [x for x in range(20) if x % 2 == 0]
+# [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]
+
+# Transformar strings a enteros:
+datos = ["10", "20", "30"]
+nums = [int(x) for x in datos]</code></pre>
+
+<h3>Trampa mortal: Matrices 2D</h3>
+<pre><code># INCORRECTO — crea 3 referencias a LA MISMA lista:
+matriz = [[0] * 3] * 3
+matriz[0][0] = 99
+print(matriz)  # [[99,0,0], [99,0,0], [99,0,0]] ← ¡DESASTRE!
+# Cambiar una fila afecta TODAS las filas
+
+# CORRECTO — crea 3 listas independientes:
+matriz = [[0] * 3 for _ in range(3)]
+matriz[0][0] = 99
+print(matriz)  # [[99,0,0], [0,0,0], [0,0,0]] ← Correcto</code></pre>
+
+<div class="nav-bottom">
+    <a href="capitulo4.html"><i class="fa-solid fa-arrow-left"></i> Cap 4</a>
+    <a href="capitulo6.html">Cap 6: Diccionarios y Sets <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</div></body></html>

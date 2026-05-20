@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pauta Sesión 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; padding: 40px; background: #f8fafc; color: #334155; }
+        .container { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 900px; margin: 0 auto; }
+        h2 { color: #ec4899; border-bottom: 2px solid #ec4899; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #cbd5e1; padding: 15px; text-align: left; }
+        th { background: #1e293b; color: white; }
+        .logrado { background: #dcfce7; color: #166534; font-weight: bold; }
+        .medio { background: #fef08a; color: #854d0e; }
+        .nologrado { background: #fee2e2; color: #991b1b; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 8px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Pauta y Rúbrica - Sesión 2: Control de Tráfico</h2>
+        <p><strong>Objetivo:</strong> Evaluar el control de flujo utilizando operadores booleanos anidados.</p>
+        
+        <table>
+            <tr>
+                <th>Criterio a Evaluar</th>
+                <th class="logrado">Logrado (3 pts)</th>
+                <th class="medio">Medianamente Logrado (2 pts)</th>
+                <th class="nologrado">No Logrado (0 pts)</th>
+            </tr>
+            <tr>
+                <td><strong>Lógica Anidada</strong></td>
+                <td>Usa <code>if-elif-else</code> correctamente con <code>and</code>.</td>
+                <td>Usa if sueltos provocando que varias condiciones se evalúen mal.</td>
+                <td>Lógica completamente errónea.</td>
+            </tr>
+            <tr>
+                <td><strong>Manejo de Casos Borde</strong></td>
+                <td>Evalúa <code>&gt; 50</code> y <code>&lt; 20</code> (estricto).</td>
+                <td>Usa <code>&gt;=</code> o falla en los límites de los enteros.</td>
+                <td>Error de Runtime al evaluar.</td>
+            </tr>
+        </table>
+
+        <h3>Solución Esperada (Python)</h3>
+<pre><code>import sys
+def solve():
+    data = sys.stdin.read().split()
+    if not data: return
+    n = int(data[0])
+    e = int(data[1])
+    r = int(data[2])
+    
+    estado = "NORMAL"
+    if n > 50 and e < 20:
+        estado = "NORTE"
+    elif e > 50 and n < 20:
+        estado = "ESTE"
+        
+    if r == 1:
+        print(f"PRECAUCION {estado}")
+    else:
+        print(estado)
+
+if __name__ == "__main__":
+    solve()</code></pre>
+    </div>
+</body>
+</html>

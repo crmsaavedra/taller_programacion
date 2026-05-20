@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 4 - Listas y Strings</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/night.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/monokai.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary: #8b5cf6;
+        --secondary: #ec4899;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --dark-bg: #0f172a;
+        --card-bg: rgba(30, 41, 59, 0.7);
+    }
+    .reveal { font-family: 'Inter', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { font-family: 'Inter', sans-serif; font-weight: 800; text-transform: none; letter-spacing: -1px; }
+    .reveal h1 { font-size: 2.1em; background: linear-gradient(135deg, #fff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .reveal h2 { color: var(--primary); font-size: 1.3em; margin-bottom: 20px; }
+    .reveal h3 { color: var(--secondary); font-size: 0.9em; }
+    .reveal p, .reveal li { font-size: 0.65em; line-height: 1.5; }
+    .reveal code { font-family: 'Fira Code', monospace; }
+    .reveal pre { box-shadow: 0 10px 25px rgba(0,0,0,0.4); border-radius: 8px; border: 1px solid rgba(139, 92, 246, 0.3); }
+    .reveal pre code { padding: 12px; font-size: 0.75em; }
+    
+    /* Layouts */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    
+    /* UI Elements */
+    .card { background: var(--card-bg); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+    .icon-box { font-size: 2.5em; margin-bottom: 10px; color: var(--primary); }
+    .accent { color: var(--secondary); font-weight: 600; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.5em; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .badge-primary { background: var(--primary); color: white; }
+    .badge-success { background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid var(--success); }
+    .badge-danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); border: 1px solid var(--danger); }
+    .badge-warning { background: rgba(245, 158, 11, 0.2); color: var(--warning); border: 1px solid var(--warning); }
+    
+    /* Custom Tables */
+    table.modern { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: 0.7em; }
+    table.modern th { background: transparent; color: var(--text-muted); text-transform: uppercase; font-weight: 600; padding: 8px 15px; border-bottom: 2px solid rgba(255,255,255,0.1); }
+    table.modern td { background: var(--card-bg); padding: 15px; }
+    table.modern td:first-child { border-radius: 8px 0 0 8px; font-family: 'Fira Code'; font-weight: bold; color: var(--primary); }
+    table.modern td:last-child { border-radius: 0 8px 8px 0; }
+
+    /* Floating Animations */
+    .float { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    
+    .pulse { animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- PORTADA -->
+<section data-background-gradient="radial-gradient(circle at center, #1e3a8a 0%, #0f172a 100%)">
+    <i class="fa-solid fa-list" style="font-size: 6em; color: #3b82f6; margin-bottom: 20px;"></i>
+    <h1>Listas, Arreglos <br><span style="color: #3b82f6;">y Strings</span></h1>
+    <div class="card" style="display: inline-block; padding: 15px 40px; margin-top: 30px;">
+        <h3 style="margin: 0; color: white; font-size: 1.2em;">Sesión 4: <span style="color: #8b5cf6;">Estructuras Secuenciales</span></h3>
+    </div>
+    <p style="margin-top: 40px; color: #94a3b8; font-size: 0.8em;"><i class="fa-solid fa-clock"></i> Semana 4 de 8</p>
+</section>
+
+<!-- MASCOTA: BYTE -->
+<section>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 40px;">
+        <div style="font-size: 8em; color: #3b82f6; animation: float 3s ease-in-out infinite;">
+            <i class="fa-solid fa-user-astronaut"></i>
+        </div>
+        <div class="card" style="position: relative; padding: 30px; border-radius: 20px; border-left: 5px solid #3b82f6; text-align: left; max-width: 500px;">
+            <div style="position: absolute; left: -15px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 15px solid transparent; border-bottom: 15px solid transparent; border-right: 15px solid var(--card-bg);"></div>
+            <h3 style="margin: 0 0 10px 0; color: #3b82f6;">Byte</h3>
+            <p style="margin: 0; font-size: 0.9em; font-style: italic;">"El espacio es vasto, al igual que nuestros datos. Ya sabemos contar y tomar decisiones, ¡es hora de organizar nuestro inventario usando Listas y procesar Textos como verdaderos profesionales!"</p>
+        </div>
+    </div>
+</section>
+
+<!-- EMOCIONES BYTE -->
+<section>
+    <h2>¿Cómo te sientes hoy?</h2>
+    <p style="color: #94a3b8; margin-bottom: 30px;">Selecciona tu estado de ánimo para comenzar:</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; max-width: 1000px; margin: 0 auto;">
+        
+        <!-- Motivado -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #10b981; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #10b981; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #10b981; box-shadow: 0 0 10px rgba(16,185,129,0.3);">
+                    <i class="fa-solid fa-face-grin-stars fa-bounce" style="font-size: 2.5em; color: #10b981;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Motivado</p>
+        </div>
+
+        <!-- Tranquilo -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #3b82f6; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #3b82f6; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #3b82f6; box-shadow: 0 0 10px rgba(59,130,246,0.3);">
+                    <i class="fa-solid fa-face-smile" style="font-size: 2.5em; color: #3b82f6; animation: pulse 3s infinite;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Tranquilo</p>
+        </div>
+
+        <!-- Confundido -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #facc15; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #facc15; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #facc15; box-shadow: 0 0 10px rgba(250,204,21,0.3);">
+                    <i class="fa-solid fa-face-flushed fa-spin-pulse" style="font-size: 2.5em; color: #facc15;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Confundido</p>
+        </div>
+
+        <!-- Frustrado -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #ef4444; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #ef4444; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #ef4444; box-shadow: 0 0 10px rgba(239,68,68,0.3);">
+                    <i class="fa-solid fa-face-angry fa-shake" style="font-size: 2.5em; color: #ef4444;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Frustrado</p>
+        </div>
+
+        <!-- Ansioso -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #ec4899; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #ec4899; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #ec4899; box-shadow: 0 0 10px rgba(236,72,153,0.3);">
+                    <i class="fa-solid fa-face-grimace fa-beat" style="font-size: 2.5em; color: #ec4899;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Ansioso</p>
+        </div>
+
+        <!-- Sin Energía -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #f97316; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #f97316; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #f97316; box-shadow: 0 0 10px rgba(249,115,22,0.3);">
+                    <i class="fa-solid fa-face-tired fa-fade" style="font-size: 2.5em; color: #f97316;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Sin Energía</p>
+        </div>
+
+        <!-- Mareado -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #a855f7; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #a855f7; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #a855f7; box-shadow: 0 0 10px rgba(168,85,247,0.3);">
+                    <i class="fa-solid fa-face-dizzy fa-flip" style="font-size: 2.5em; color: #a855f7;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Mareado</p>
+        </div>
+
+        <!-- Hiperactivo -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #14b8a6; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #14b8a6; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #14b8a6; box-shadow: 0 0 10px rgba(20,184,166,0.3);">
+                    <i class="fa-solid fa-face-laugh-squint fa-beat-fade" style="font-size: 2.5em; color: #14b8a6;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Hiperactivo</p>
+        </div>
+
+        <!-- Modo Ninja -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #ffffff; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #ffffff; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #ffffff; box-shadow: 0 0 10px rgba(255,255,255,0.3);">
+                    <i class="fa-solid fa-user-ninja" style="font-size: 2.5em; color: #ffffff;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Modo Ninja</p>
+        </div>
+
+        <!-- Error 404 -->
+        <div class="card fragment fade-up" style="border-bottom: 4px solid #64748b; min-width: 140px; padding: 15px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 12px; height: 12px; background: #64748b; border-radius: 50%; margin-bottom: -2px; z-index: 1;"></div>
+                <div style="width: 4px; height: 10px; background: #64748b; margin-bottom: 0;"></div>
+                <div style="background: #0f172a; padding: 10px; border-radius: 12px; border: 2px solid #64748b; box-shadow: 0 0 10px rgba(100,116,139,0.3);">
+                    <i class="fa-solid fa-skull-crossbones" style="font-size: 2.5em; color: #94a3b8;"></i>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-size:0.7em; font-weight:bold;">Error 404</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- QUÉ ES UNA LISTA -->
+<section>
+    <h2>¿Qué es una Lista?</h2>
+    <p>Una colección <span class="accent">ordenada y mutable</span> de elementos. El caballo de batalla de la programación competitiva.</p>
+    
+    <div class="grid-2" style="margin-top: 30px;">
+        <pre style="margin:0;"><code class="python" data-trim data-line-numbers="1|2|3|4">
+            nums = [10, 20, 30, 40, 50]
+            nombres = ["Ana", "Luis", "Zoe"]
+            mixta = [1, "hola", 3.14, True]
+            vacia = []
+        </code></pre>
+        
+        <div class="card fragment fade-left">
+            <h4 style="margin:0; color: #10b981;"><i class="fa-solid fa-magnifying-glass"></i> Índices: 0-based</h4>
+            <p style="font-size: 0.75em; margin-top: 10px;">
+                <code>nums[0]</code> es el 1er elemento (10).<br>
+                <code>nums[-1]</code> es el ÚLTIMO (50).<br>
+                ¡Python permite índices negativos!
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- MÉTODOS DE LISTAS -->
+<section>
+    <h2>Métodos Esenciales de Listas</h2>
+    <table class="modern">
+        <tr>
+            <td>.append(x)</td>
+            <td>Agrega <code>x</code> al final de la lista. (Velocidad: O(1) - Rápido)</td>
+        </tr>
+        <tr class="fragment fade-up">
+            <td>.pop()</td>
+            <td>Saca y retorna el último elemento. (Velocidad: O(1) - Rápido)</td>
+        </tr>
+        <tr class="fragment fade-up">
+            <td>.insert(i, x)</td>
+            <td>Inserta <code>x</code> en la posición <code>i</code>. (Velocidad: O(N) - Lento)</td>
+        </tr>
+        <tr class="fragment fade-up">
+            <td>.sort()</td>
+            <td>Ordena la lista de menor a mayor. (Velocidad: O(N log N))</td>
+        </tr>
+        <tr class="fragment fade-up">
+            <td>.reverse()</td>
+            <td>Invierte la lista. (Velocidad: O(N))</td>
+        </tr>
+    </table>
+</section>
+
+<!-- SLICING -->
+<section>
+    <section data-background-color="#4c1d95">
+        <i class="fa-solid fa-pizza-slice" style="font-size: 5em; color: #f59e0b; margin-bottom: 20px;"></i>
+        <h2>Slicing (Rebanadas)</h2>
+        <p>Un superpoder de Python para extraer sub-listas.</p>
+    </section>
+
+    <section>
+        <h2>Sintaxis del Slicing</h2>
+        <p style="font-family: monospace; font-size: 1.5em; color: #ec4899;">lista[inicio : fin : paso]</p>
+        
+        <pre><code class="python" data-trim data-line-numbers="1|3|4|5|6|7">
+            a = [0, 1, 2, 3, 4, 5, 6, 7]
+
+            print(a[2:5])    # [2, 3, 4]  (El 'fin' NO se incluye)
+            print(a[:3])     # [0, 1, 2]  (Desde el inicio)
+            print(a[5:])     # [5, 6, 7]  (Hasta el final)
+            print(a[::2])    # [0, 2, 4, 6] (Saltos de 2)
+            print(a[::-1])   # [7, 6, 5, 4, 3, 2, 1, 0] (¡Invertida!)
+        </code></pre>
+    </section>
+</section>
+
+<!-- LIST COMPREHENSIONS -->
+<section>
+    <h2>List Comprehensions</h2>
+    <p>Crear listas de forma compacta y elegante (y más rápido que un <code>for</code> normal).</p>
+    
+    <div class="grid-2">
+        <div class="card" style="border-color: #ef4444;">
+            <h4 style="color: #ef4444; margin:0;"><i class="fa-solid fa-snail"></i> Forma Clásica</h4>
+            <pre style="margin: 10px 0 0 0;"><code class="python" data-trim>
+                pares = []
+                for x in range(10):
+                    if x % 2 == 0:
+                        pares.append(x)
+            </code></pre>
+        </div>
+        <div class="card fragment fade-left" style="border-color: #10b981;">
+            <h4 style="color: #10b981; margin:0;"><i class="fa-solid fa-bolt"></i> Comprehension</h4>
+            <pre style="margin: 10px 0 0 0;"><code class="python" data-trim>
+                pares = [x for x in range(10) if x % 2 == 0]
+            </code></pre>
+        </div>
+    </div>
+</section>
+
+<!-- COFFEE BREAK -->
+<section data-background-gradient="radial-gradient(circle at center, #111827 0%, #000000 100%)">
+    <i class="fa-solid fa-mug-hot pulse" style="font-size: 5em; color: #f59e0b; margin-bottom: 20px;"></i>
+    <h1 style="font-size: 3em;">Coffee Break</h1>
+    <p style="color: #94a3b8; font-size: 1.2em;">Las listas cansan el cerebro. ¡15 minutos libres!</p>
+    <div style="margin-top: 30px;">
+        <div id="timer4" style="font-size: 4em; font-family: 'Fira Code', monospace; color: #10b981; text-shadow: 0 0 20px rgba(16,185,129,0.5);">15:00</div>
+        <button onclick="startTimer(15, 'timer4')" style="margin-top: 20px; padding: 15px 30px; font-size: 1em; background: #8b5cf6; border: none; color: white; border-radius: 8px; cursor: pointer;"><i class="fa-solid fa-play"></i> Iniciar Temporizador</button>
+    </div>
+</section>
+
+<!-- STRINGS COMO ARREGLOS -->
+<section>
+    <h2>Strings como Arreglos</h2>
+    <p>Un texto es simplemente una "lista" de caracteres.</p>
+    
+    <pre><code class="python" data-trim data-line-numbers="1-3|5-8">
+        s = "Python"
+        print(s[0])      # 'P'
+        print(s[::-1])   # 'nohtyP'
+        
+        # ⚠️ PELIGRO: Los strings son INMUTABLES
+        s[0] = "X"       # ERROR (RTE)
+        
+        # Para modificar, debes crear uno nuevo:
+        s = "X" + s[1:]  # "Xython"
+    </code></pre>
+</section>
+
+<!-- DESAFÍO INTERMEDIO -->
+<section data-background-color="#312e81">
+    <h2><i class="fa-solid fa-dumbbell" style="color: #facc15;"></i> Desafío Intermedio</h2>
+    <h3 style="color: white;">Censura Rápida</h3>
+    <div class="card" style="text-align: left;">
+        <p><strong>Contexto:</strong> Debemos evitar que se filtren tarjetas de crédito.</p>
+        <p>Dado un string <code>tarjeta = "4556-1234-9876-0001"</code>, usa <strong>Slicing</strong> y concatenación para censurar los primeros 12 dígitos y mostrar solo los últimos 4. Imprime: <code>"****-****-****-0001"</code>.</p>
+        <pre style="margin-top: 15px;"><code class="python" data-trim>
+            tarjeta = "4556-1234-9876-0001"
+            # TODO: Imprime "****-****-****-" unido a los últimos 4 chars
+        </code></pre>
+    </div>
+</section>
+
+<!-- MÉTODOS DE STRINGS -->
+<section>
+    <h2>Magia con Strings</h2>
+    <table class="modern">
+        <tr>
+            <td>.lower() / .upper()</td>
+            <td>Convierte a minúsculas / MAYÚSCULAS.</td>
+            <td><code style="color:#a78bfa;">"Hola".lower() → "hola"</code></td>
+        </tr>
+        <tr class="fragment fade-up">
+            <td>.count(x)</td>
+            <td>Cuenta cuantas veces aparece <code>x</code>.</td>
+            <td><code style="color:#a78bfa;">"banana".count("a") → 3</code></td>
+        </tr>
+        <tr class="fragment fade-up">
+            <td>.replace(a, b)</td>
+            <td>Reemplaza todas las <code>a</code> por <code>b</code>.</td>
+            <td><code style="color:#a78bfa;">"hola".replace("o","0") → "h0la"</code></td>
+        </tr>
+        <tr class="fragment fade-up">
+            <td>.isalpha() / .isdigit()</td>
+            <td>¿Es todo letras? ¿Es todo números?</td>
+            <td><code style="color:#a78bfa;">"123".isdigit() → True</code></td>
+        </tr>
+    </table>
+</section>
+
+<!-- PALÍNDROMO -->
+<section>
+    <h2>Ejemplo CP: El Palíndromo</h2>
+    <p>¿Se lee igual de izquierda a derecha que de derecha a izquierda?</p>
+    
+    <div class="card" style="margin-top: 20px;">
+        <pre style="margin:0;"><code class="python" data-trim>
+            palabra = input().lower().replace(" ", "")
+            
+            if palabra == palabra[::-1]:
+                print("SI")
+            else:
+                print("NO")
+        </code></pre>
+        <p style="font-size: 0.8em; margin-top: 10px; text-align:left;">Input: <code>"Anita lava la tina"</code> → Output: <code>SI</code></p>
+    </div>
+</section>
+
+<!-- RESUMEN -->
+<section>
+    <h2><i class="fa-solid fa-list-check" style="color: #10b981;"></i> ¿Qué aprendimos hoy?</h2>
+    <div class="card" style="text-align: left; max-width: 800px; margin: 0 auto;">
+        <ul style="line-height: 2;">
+            <li class="fragment fade-right">Crear y manipular <strong>Listas</strong> (<code>append</code>, <code>pop</code>, <code>insert</code>, <code>sort</code>).</li>
+            <li class="fragment fade-right">El inmenso poder del <strong>Slicing</strong> para sublistas.</li>
+            <li class="fragment fade-right">A crear arreglos en una línea con <strong>List Comprehensions</strong>.</li>
+            <li class="fragment fade-right">Que los Strings son listas de letras, ¡pero inmutables!</li>
+            <li class="fragment fade-right">Los métodos de texto (<code>lower</code>, <code>count</code>, <code>replace</code>).</li>
+            <li class="fragment fade-up" style="color: #facc15; font-weight: bold; margin-top: 15px; text-align: center; list-style: none;">¡Preparados para el análisis de textos masivos!</li>
+        </ul>
+    </div>
+</section>
+
+<!-- DESAFÍO -->
+<section data-background-gradient="radial-gradient(circle at center, #831843 0%, #0f172a 100%)">
+    <i class="fa-solid fa-file-waveform pulse" style="font-size: 4em; color: #ec4899; margin-bottom: 10px;"></i>
+    <h2>Desafío Final: Análisis de Textos</h2>
+    <div class="card" style="max-width: 1000px; margin: 0 auto; text-align: left; font-size: 0.65em; padding: 20px; max-height: 500px; overflow-y: auto;">
+        <h4 style="color: #ec4899; margin-bottom: 10px;">Enunciado:</h4>
+        <p>Dado un string gigante, cuenta la cantidad de vocales, consonantes y dígitos numéricos que contiene. Ignora los espacios y caracteres especiales.</p>
+        
+        <div class="grid-2" style="margin-top: 15px; gap: 10px;">
+            <div style="background: rgba(0,0,0,0.5); padding: 10px; border-radius: 8px;">
+                <h4 style="color: #4ade80; margin: 0 0 5px 0;">Entrada</h4>
+                <p style="font-family: monospace; color: white; margin: 0;">PytH0n 3.10 es GENIAL</p>
+            </div>
+            <div style="background: rgba(0,0,0,0.5); padding: 10px; border-radius: 8px;">
+                <h4 style="color: #facc15; margin: 0 0 5px 0;">Salida</h4>
+                <p style="font-family: monospace; color: white; margin: 0;">Vocales: 5<br>Consonantes: 9<br>Digitos: 3</p>
+            </div>
+        </div>
+        <p style="margin-top: 15px; color: #cbd5e1; font-size: 0.8em;">Usa un <code>for</code> iterando por el string y los métodos <code>.isalpha()</code>, <code>.isdigit()</code> y <code>.lower()</code> para clasificar.</p>
+        <div style="text-align: center; margin-top: 20px;">
+            <span class="badge badge-primary" style="font-size: 1em; padding: 10px 30px;">Tiempo: 60 Minutos</span>
+        </div>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
+<script>
+    Reveal.initialize({
+        width: 1280,
+        height: 800,
+        margin: 0.08,
+        minScale: 0.2,
+        maxScale: 2.0,
+        hash: true,
+        transition: 'slide',
+        backgroundTransition: 'fade',
+        plugins: [ RevealHighlight ]
+    });
+
+    function startTimer(minutes, displayId) {
+        let seconds = minutes * 60;
+        let display = document.getElementById(displayId);
+        let btn = display.nextElementSibling;
+        btn.style.display = 'none';
+        display.style.animation = 'pulse 1s infinite';
+        
+        let interval = setInterval(function () {
+            let m = parseInt(seconds / 60, 10);
+            let s = parseInt(seconds % 60, 10);
+            m = m < 10 ? "0" + m : m;
+            s = s < 10 ? "0" + s : s;
+            display.textContent = m + ":" + s;
+
+            if (--seconds < 0) {
+                clearInterval(interval);
+                display.textContent = "¡TIEMPO!";
+                display.style.color = "#ef4444";
+                display.style.textShadow = "0 0 20px rgba(239,68,68,0.5)";
+                display.style.animation = 'none';
+            }
+        }, 1000);
+    }
+</script>
+</body>
+</html>

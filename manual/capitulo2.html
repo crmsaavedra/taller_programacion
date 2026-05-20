@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Cap 2: Entrada y Salida</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="estilos.css"></head><body>
+<div class="topbar"><a href="capitulo1.html"><i class="fa-solid fa-arrow-left"></i> Cap anterior</a><span class="title">Capítulo 2 de 9</span><a href="capitulo3.html">Siguiente <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="content">
+<h1><i class="fa-solid fa-keyboard" style="color:var(--primary);"></i> Capítulo 2: Dominando la Entrada y Salida</h1>
+<p style="font-size:18px;color:#64748b;">Sesión 1 — Segunda parte. input(), split(), map(), sys.stdin, F-strings y patrones de lectura.</p>
+
+<h2>2.1 La función input() en profundidad</h2>
+<p><code>input()</code> lee <strong>una línea completa</strong> del flujo de entrada estándar (stdin). Lo que el Juez envía como "datos de entrada" llega a tu programa a través de esta función. <strong>Siempre devuelve un string</strong>, sin importar qué contenga.</p>
+
+<pre><code># El Juez envía: Ana
+nombre = input()
+print(type(nombre))  # <class 'str'>
+
+# El Juez envía: 42
+dato = input()
+print(type(dato))    # <class 'str'> ¡Es texto "42", no número 42!
+print(dato + dato)   # "4242" (concatenación de strings, no suma)</code></pre>
+
+<h3>Conversión de tipos obligatoria</h3>
+<p>Para trabajar con números, DEBES convertir explícitamente:</p>
+<pre><code># Leer un entero
+n = int(input())        # "42" → 42
+
+# Leer un decimal
+precio = float(input()) # "3.14" → 3.14
+
+# ¿Qué pasa si no conviertes?
+a = input()  # "5"
+b = input()  # "3"
+print(a + b) # "53" ← CONCATENACIÓN, no suma. Esto da WA.
+
+# Correcto:
+a = int(input())
+b = int(input())
+print(a + b) # 8 ← Suma matemática correcta</code></pre>
+
+<div class="alert alert-danger"><i class="fa-solid fa-skull-crossbones"></i>
+<div><strong>Error de novato nº1:</strong> Olvidar <code>int()</code>. La suma de strings es concatenación: <code>"5" + "3" = "53"</code>. Este error produce WA silenciosos que son difíciles de detectar porque el programa no crashea, simplemente da la respuesta equivocada.</div></div>
+
+<h2>2.2 Leer múltiples datos: split() y map()</h2>
+<p>El 99% de los problemas de CP te dan múltiples datos separados por espacios en una sola línea. Ejemplo: <code>10 20 30</code>. Para procesarlos necesitas dominar dos herramientas.</p>
+
+<h3>Paso 1: .split() — Cortar el string por espacios</h3>
+<p>El método <code>.split()</code> toma un string y lo divide en una lista de sub-strings, usando los espacios como puntos de corte. Los espacios desaparecen y te quedan los fragmentos limpios.</p>
+<pre><code>linea = "10 20 30"
+partes = linea.split()
+print(partes)      # ["10", "20", "30"]
+print(type(partes)) # <class 'list'>
+print(len(partes))  # 3
+
+# También puedes cortar por otro separador:
+csv = "manzana,pera,uva"
+frutas = csv.split(",")
+print(frutas)  # ["manzana", "pera", "uva"]</code></pre>
+
+<h3>Paso 2: map() — Aplicar una función a cada elemento</h3>
+<p><code>map(función, iterable)</code> aplica una función a CADA elemento de un iterable. Es como un for invisible que transforma todo.</p>
+<pre><code># Sin map (forma larga):
+partes = ["10", "20", "30"]
+numeros = []
+for p in partes:
+    numeros.append(int(p))
+# numeros = [10, 20, 30]
+
+# Con map (forma corta y rápida):
+numeros = list(map(int, ["10", "20", "30"]))
+# numeros = [10, 20, 30]</code></pre>
+
+<h3>La fórmula mágica (combinar todo)</h3>
+<pre><code># Si sabes cuántos números vienen (ej: exactamente 3):
+a, b, c = map(int, input().split())
+# input() lee "10 20 30"
+# .split() lo corta en ["10", "20", "30"]
+# map(int, ...) convierte cada uno a entero
+# a, b, c = ... los asigna a variables separadas
+
+# Si NO sabes cuántos vienen, guarda en lista:
+arreglo = list(map(int, input().split()))
+# arreglo = [10, 20, 30, ...]</code></pre>
+
+<div class="box">
+<h4>Traza paso a paso</h4>
+<p>Entrada del juez: <code>5 10 15</code></p>
+<ol>
+    <li><code>input()</code> captura el string <code>"5 10 15"</code></li>
+    <li><code>"5 10 15".split()</code> produce la lista <code>["5", "10", "15"]</code></li>
+    <li><code>map(int, ["5", "10", "15"])</code> aplica <code>int()</code> a cada elemento: <code>5, 10, 15</code></li>
+    <li><code>a, b, c = 5, 10, 15</code> asigna: <code>a=5</code>, <code>b=10</code>, <code>c=15</code></li>
+</ol>
+</div>
+
+<h2>2.3 I/O Rápido con sys.stdin.readline</h2>
+<p>La función <code>input()</code> estándar de Python está diseñada para programas interactivos. Hace muchas operaciones internas: muestra prompts, evalúa retornos de carro, limpia buffers. Esto la hace extremadamente lenta.</p>
+<p>Si un problema te pide leer 1,000,000 de líneas, <code>input()</code> te dará TLE aunque tu algoritmo sea O(N). La solución es usar la lectura cruda del sistema operativo:</p>
+
+<pre><code>import sys
+input = sys.stdin.readline
+# A partir de aquí, input() usa la función rápida de C
+
+n = int(input())
+arreglo = list(map(int, input().split()))</code></pre>
+
+<div class="alert alert-info"><i class="fa-solid fa-bolt"></i>
+<div><strong>Ritual de competidor:</strong> Las primeras 2 líneas de TODO programa de CP deben ser:
+<pre><code>import sys
+input = sys.stdin.readline</code></pre>
+Hazlo automáticamente, como ponerse el cinturón al subir al auto. No cuesta nada y puede salvarte de un TLE inesperado.</div></div>
+
+<h3>Diferencia técnica entre input() y sys.stdin.readline</h3>
+<p><code>sys.stdin.readline()</code> incluye el carácter de salto de línea <code>\n</code> al final del string leído. Pero esto NO causa problemas porque <code>int()</code> y <code>.split()</code> ignoran los espacios en blanco (incluyendo <code>\n</code>) automáticamente.</p>
+<pre><code># sys.stdin.readline() lee: "42\n"
+# int("42\n") → 42 (funciona perfecto, ignora el \n)
+# "10 20\n".split() → ["10", "20"] (funciona perfecto)</code></pre>
+
+<h2>2.4 F-Strings: Salida formateada</h2>
+<p>Los F-Strings permiten inyectar variables y expresiones dentro de un texto usando llaves <code>{}</code>. Son la forma más limpia y rápida de formatear salidas en Python 3.6+.</p>
+
+<pre><code>nombre = "Neo"
+puntos = 1500
+print(f"El usuario {nombre} tiene {puntos} puntos.")
+# → El usuario Neo tiene 1500 puntos.
+
+# Puedes poner expresiones completas dentro de las llaves
+a, b = 3, 5
+print(f"La suma es {a + b}")  # → La suma es 8
+
+# Formatear decimales (crucial en problemas de geometría)
+pi = 3.14159265358979
+print(f"{pi:.2f}")   # → 3.14 (exactamente 2 decimales)
+print(f"{pi:.4f}")   # → 3.1416 (4 decimales, redondea)
+print(f"{pi:.6f}")   # → 3.141593
+
+# Rellenar con ceros a la izquierda
+hora = 5
+minuto = 3
+print(f"{hora:02d}:{minuto:02d}")  # → 05:03
+
+# Alinear texto
+print(f"{'Nombre':<15}{'Puntos':>10}")
+print(f"{'Ana':<15}{95:>10}")
+print(f"{'Luis':<15}{87:>10}")</code></pre>
+
+<h2>2.5 Patrones de Lectura Frecuentes</h2>
+<p>Estos son los 5 patrones que cubren el 95% de los problemas:</p>
+
+<h3>Patrón A: Leer N y luego N datos individuales</h3>
+<pre><code>n = int(input())          # Primera línea: cuántos datos vienen
+for i in range(n):
+    x = int(input())      # Cada dato en su propia línea
+    print(x * 2)</code></pre>
+
+<h3>Patrón B: Leer N y luego un arreglo en una línea</h3>
+<pre><code>n = int(input())                          # Línea 1: tamaño
+arr = list(map(int, input().split()))     # Línea 2: N números en una línea
+print(sum(arr))</code></pre>
+
+<h3>Patrón C: Leer T casos de prueba</h3>
+<pre><code>t = int(input())          # Número de casos
+for _ in range(t):        # _ porque no usamos el índice
+    n = int(input())
+    arr = list(map(int, input().split()))
+    print(max(arr))</code></pre>
+
+<h3>Patrón D: Leer hasta fin de archivo (EOF)</h3>
+<pre><code>import sys
+for linea in sys.stdin:
+    n = int(linea.strip())
+    print(n * 2)</code></pre>
+
+<h3>Patrón E: Leer una matriz (grilla 2D)</h3>
+<pre><code>n, m = map(int, input().split())  # Filas y columnas
+matriz = []
+for i in range(n):
+    fila = list(map(int, input().split()))
+    matriz.append(fila)
+# Acceder: matriz[fila][columna]</code></pre>
+
+<div class="nav-bottom">
+    <a href="capitulo1.html"><i class="fa-solid fa-arrow-left"></i> Cap 1</a>
+    <a href="capitulo3.html">Cap 3: Condicionales <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Manual Técnico - Programación Competitiva en Python</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --primary: #8b5cf6; --secondary: #ec4899; --bg-dark: #0f172a; --green: #10b981; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg-dark); color: white; margin: 0; min-height: 100vh; }
+        .hero { text-align: center; padding: 80px 40px 50px; background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 50%, #064e3b 100%); }
+        .hero h1 { font-size: 48px; margin: 0 0 15px; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: #94a3b8; font-size: 18px; max-width: 700px; margin: 0 auto; }
+        .chapters { max-width: 900px; margin: 0 auto; padding: 40px 30px 80px; display: grid; gap: 20px; }
+        .chapter-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 30px; display: flex; gap: 25px; align-items: center; text-decoration: none; color: white; transition: all 0.3s; cursor: pointer; }
+        .chapter-card:hover { background: rgba(139,92,246,0.15); border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(139,92,246,0.2); }
+        .chapter-num { font-size: 36px; font-weight: 800; color: var(--primary); min-width: 60px; text-align: center; }
+        .chapter-info h3 { margin: 0 0 8px; font-size: 20px; }
+        .chapter-info p { margin: 0; color: #94a3b8; font-size: 14px; line-height: 1.6; }
+        .chapter-info .session { display: inline-block; background: rgba(236,72,153,0.2); color: var(--secondary); padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+        .back-link { display: inline-block; margin: 30px 0 0 40px; color: #94a3b8; text-decoration: none; font-size: 14px; }
+        .back-link:hover { color: white; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver al Hub</a>
+    
+    <div class="hero">
+        <i class="fa-solid fa-book-open" style="font-size: 60px; color: var(--primary); margin-bottom: 20px;"></i>
+        <h1>Manual Técnico Completo</h1>
+        <p>Programación Competitiva en Python — 9 capítulos que cubren toda la materia de las 8 sesiones del taller. Tu guía definitiva de estudio y referencia para competencias.</p>
+    </div>
+
+    <div class="chapters">
+        <a href="manual/capitulo1.html" class="chapter-card">
+            <div class="chapter-num">01</div>
+            <div class="chapter-info">
+                <span class="session">Sesión 1</span>
+                <h3><i class="fa-solid fa-trophy"></i> Introducción a la Programación Competitiva</h3>
+                <p>Qué es CP, cómo funcionan los jueces virtuales, los veredictos (AC, WA, TLE, RTE, MLE), print(), variables, tipos de datos y todos los operadores matemáticos (+, -, *, /, //, %, **).</p>
+            </div>
+        </a>
+
+        <a href="manual/capitulo2.html" class="chapter-card">
+            <div class="chapter-num">02</div>
+            <div class="chapter-info">
+                <span class="session">Sesión 1</span>
+                <h3><i class="fa-solid fa-keyboard"></i> Entrada y Salida (I/O)</h3>
+                <p>La función input(), conversión de tipos, split(), map(), la fórmula mágica de lectura, I/O rápido con sys.stdin, F-strings y los 3 patrones de lectura más frecuentes.</p>
+            </div>
+        </a>
+
+        <a href="manual/capitulo3.html" class="chapter-card">
+            <div class="chapter-num">03</div>
+            <div class="chapter-info">
+                <span class="session">Sesión 2</span>
+                <h3><i class="fa-solid fa-code-branch"></i> Condicionales y Lógica Booleana</h3>
+                <p>Operadores de comparación (==, !=, >, <), if/elif/else, indentación, operadores lógicos (and, or, not), condicionales anidados, truthy/falsy y edge cases.</p>
+            </div>
+        </a>
+
+        <a href="manual/capitulo4.html" class="chapter-card">
+            <div class="chapter-num">04</div>
+            <div class="chapter-info">
+                <span class="session">Sesión 3</span>
+                <h3><i class="fa-solid fa-arrows-spin"></i> Ciclos, Patrones y Complejidad</h3>
+                <p>Bucles for y range(), while, patrones acumulador/contador/máximo, break/continue, for-else, la regla de los 10⁷, complejidad temporal y fuerza bruta.</p>
+            </div>
+        </a>
+
+        <a href="manual/capitulo5.html" class="chapter-card">
+            <div class="chapter-num">05</div>
+            <div class="chapter-info">
+                <span class="session">Sesiones 3-4</span>
+                <h3><i class="fa-solid fa-font"></i> Strings, Listas y Slicing</h3>
+                <p>Strings como arreglos, slicing quirúrgico, ASCII (ord/chr), cifrado César, métodos de strings, listas y sus métodos, List Comprehensions y la trampa de matrices 2D.</p>
+            </div>
+        </a>
+
+        <a href="manual/capitulo6.html" class="chapter-card">
+            <div class="chapter-num">06</div>
+            <div class="chapter-info">
+                <span class="session">Sesión 5</span>
+                <h3><i class="fa-solid fa-bolt"></i> Diccionarios, Sets y Tablas Hash</h3>
+                <p>El problema O(N) de buscar en listas, diccionarios O(1), conteo de frecuencias, Counter, Two Sum optimizado, Sets, operaciones de conjuntos y defaultdict.</p>
+            </div>
+        </a>
+
+        <a href="manual/capitulo7.html" class="chapter-card">
+            <div class="chapter-num">07</div>
+            <div class="chapter-info">
+                <span class="session">Sesión 6</span>
+                <h3><i class="fa-solid fa-infinity"></i> Funciones, Recursión y Memoización</h3>
+                <p>Funciones con def/return, parámetros vs argumentos, funciones lambda, recursión (factorial, fibonacci), el monstruo O(2ⁿ), memoización manual y @lru_cache.</p>
+            </div>
+        </a>
+
+        <a href="manual/capitulo8.html" class="chapter-card">
+            <div class="chapter-num">08</div>
+            <div class="chapter-info">
+                <span class="session">Sesión 7</span>
+                <h3><i class="fa-solid fa-magnifying-glass"></i> Búsqueda Binaria, Ordenamiento y Two Pointers</h3>
+                <p>Búsqueda binaria O(log N), módulo bisect (bisect_left, bisect_right, insort), sort() con key/lambda, la técnica Two Pointers y algoritmos Greedy.</p>
+            </div>
+        </a>
+
+        <a href="manual/capitulo9.html" class="chapter-card">
+            <div class="chapter-num">09</div>
+            <div class="chapter-info">
+                <span class="session">Sesión 8</span>
+                <h3><i class="fa-solid fa-chess"></i> Big O Completo y Estrategia de Hackathon</h3>
+                <p>Tabla maestra de complejidad, cheatsheet de librerías esenciales, patrones rápidos de referencia, protocolo ICPC, reglas de la competencia y mentalidad ganadora.</p>
+            </div>
+        </a>
+    </div>
+</body>
+</html>

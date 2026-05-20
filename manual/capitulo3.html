@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Cap 3: Condicionales y Lógica Booleana</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="estilos.css"></head><body>
+<div class="topbar"><a href="capitulo2.html"><i class="fa-solid fa-arrow-left"></i> Cap anterior</a><span class="title">Capítulo 3 de 9</span><a href="capitulo4.html">Siguiente <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="content">
+<h1><i class="fa-solid fa-code-branch" style="color:var(--primary);"></i> Capítulo 3: Condicionales y Lógica Booleana</h1>
+<p style="font-size:18px;color:#64748b;">Sesión 2. Comparaciones, if/elif/else, and/or/not, anidados, truthy/falsy, y la importancia de los edge cases.</p>
+
+<h2>3.1 Operadores de Comparación</h2>
+<p>Le hacemos una pregunta a Python comparando dos valores. La respuesta SIEMPRE es un Booleano: <code>True</code> o <code>False</code>. No hay grises.</p>
+
+<table><tr><th>Operador</th><th>Pregunta que hace</th><th>Ejemplo True</th><th>Ejemplo False</th></tr>
+<tr><td><code>==</code></td><td>¿Son exactamente iguales?</td><td><code>5 == 5</code></td><td><code>5 == 6</code></td></tr>
+<tr><td><code>!=</code></td><td>¿Son diferentes?</td><td><code>5 != 3</code></td><td><code>5 != 5</code></td></tr>
+<tr><td><code>&gt;</code></td><td>¿El izquierdo es estrictamente mayor?</td><td><code>10 &gt; 5</code></td><td><code>5 &gt; 5</code></td></tr>
+<tr><td><code>&lt;</code></td><td>¿El izquierdo es estrictamente menor?</td><td><code>3 &lt; 7</code></td><td><code>7 &lt; 7</code></td></tr>
+<tr><td><code>&gt;=</code></td><td>¿Mayor o igual?</td><td><code>5 &gt;= 5</code></td><td><code>4 &gt;= 5</code></td></tr>
+<tr><td><code>&lt;=</code></td><td>¿Menor o igual?</td><td><code>5 &lt;= 5</code></td><td><code>6 &lt;= 5</code></td></tr></table>
+
+<div class="alert alert-danger"><i class="fa-solid fa-triangle-exclamation"></i>
+<div><strong>El error nº1 de todo principiante:</strong> Confundir <code>=</code> (asignación) con <code>==</code> (comparación). <code>vidas = 3</code> guarda el valor 3. <code>vidas == 0</code> pregunta si vidas es igual a 0. En Python, si pones <code>=</code> dentro de un <code>if</code>, obtendrás un SyntaxError. En C++ no, y eso causa bugs silenciosos.</div></div>
+
+<h3>Comparaciones encadenadas</h3>
+<p>Python permite encadenar comparaciones de forma natural, algo que otros lenguajes no pueden:</p>
+<pre><code># En vez de: if edad >= 13 and edad <= 17:
+if 13 <= edad <= 17:
+    print("Adolescente")
+
+# Verificar que un número está en rango
+if 0 <= x < len(arreglo):
+    print("Índice válido")</code></pre>
+
+<h2>3.2 Estructura if / elif / else</h2>
+<p>Las bifurcaciones permiten que tu programa tome diferentes caminos según las condiciones. Solo se ejecuta <strong>UN</strong> bloque.</p>
+
+<h3>if simple</h3>
+<pre><code>n = int(input())
+if n % 2 == 0:
+    print("PAR")
+# Si n es impar, no imprime nada</code></pre>
+
+<h3>if / else (dos caminos)</h3>
+<pre><code>n = int(input())
+if n % 2 == 0:
+    print("PAR")
+else:
+    print("IMPAR")
+# Siempre imprime algo: uno u otro</code></pre>
+
+<h3>if / elif / else (múltiples caminos)</h3>
+<pre><code>nota = int(input())
+
+if nota >= 90:
+    print("A - Excelente")
+elif nota >= 80:
+    print("B - Bien")
+elif nota >= 70:
+    print("C - Suficiente")
+elif nota >= 60:
+    print("D - Insuficiente")
+else:
+    print("F - Reprobado")</code></pre>
+
+<div class="alert alert-info"><i class="fa-solid fa-arrow-down"></i>
+<div><strong>Orden de evaluación:</strong> Python evalúa las condiciones de arriba hacia abajo. En cuanto encuentra la primera que es <code>True</code>, ejecuta ese bloque e <strong>ignora TODO el resto</strong>. Si la nota es 95, entra en el primer <code>if</code> y jamás evalúa los <code>elif</code>. Por eso el orden importa: pon la condición más restrictiva primero.</div></div>
+
+<h3>Indentación: la regla de Python</h3>
+<p>En Python no hay llaves <code>{ }</code> como en C++ o Java. Los bloques se definen por la <strong>indentación</strong> (espacios al inicio de la línea). La convención es usar exactamente 4 espacios. Si la indentación está mal, el programa lanza <code>IndentationError</code>.</p>
+<pre><code># CORRECTO:
+if True:
+    print("Dentro del if")    # 4 espacios
+    print("También dentro")   # 4 espacios
+print("Fuera del if")         # 0 espacios
+
+# INCORRECTO:
+if True:
+print("Error")  # IndentationError: sin indentación</code></pre>
+
+<h2>3.3 Operadores Lógicos: and, or, not</h2>
+<p>Permiten combinar múltiples condiciones booleanas en una sola expresión compuesta.</p>
+
+<h3>and — AMBAS condiciones deben ser True</h3>
+<p>Piensa en <code>and</code> como un "Y" estricto. Si cualquiera de las dos es False, todo es False.</p>
+<pre><code>altura = 1.50
+edad = 10
+
+# Para subir a la montaña rusa necesitas AMBAS:
+if altura >= 1.40 and edad >= 12:
+    print("¡Puedes subir!")
+else:
+    print("No cumples los requisitos")
+# altura OK (1.50 >= 1.40) pero edad FALLA (10 < 12) → No cumples</code></pre>
+
+<table><tr><th>A</th><th>B</th><th>A and B</th></tr>
+<tr><td>True</td><td>True</td><td style="color:var(--green);">True</td></tr>
+<tr><td>True</td><td>False</td><td style="color:var(--red);">False</td></tr>
+<tr><td>False</td><td>True</td><td style="color:var(--red);">False</td></tr>
+<tr><td>False</td><td>False</td><td style="color:var(--red);">False</td></tr></table>
+
+<h3>or — Al menos UNA debe ser True</h3>
+<p>Piensa en <code>or</code> como un "O" permisivo. Basta con que una sea True.</p>
+<pre><code>dia = input()
+if dia == "sabado" or dia == "domingo":
+    print("¡Fin de semana!")
+else:
+    print("Día laboral")</code></pre>
+
+<h3>not — Invierte el valor</h3>
+<pre><code>llueve = True
+if not llueve:         # not True = False
+    print("Salgamos")
+else:
+    print("Quedémonos") # Se ejecuta esta línea</code></pre>
+
+<h3>Combinaciones complejas</h3>
+<pre><code># Prioridad: not > and > or
+# Usa paréntesis para hacer tu intención explícita
+
+edad = 15
+tiene_permiso = True
+es_fin_de_semana = False
+
+if (edad >= 18 or tiene_permiso) and not es_fin_de_semana:
+    print("Puede entrar")
+# (15 >= 18 → False) or (True) → True
+# True and (not False) → True and True → True → Puede entrar</code></pre>
+
+<h2>3.4 Condicionales Anidados</h2>
+<p>Un <code>if</code> dentro de otro <code>if</code>. Crea ramificaciones más profundas.</p>
+<pre><code>tiene_ticket = True
+es_vip = False
+
+if tiene_ticket:
+    if es_vip:
+        print("Pase a zona VIP")
+    else:
+        print("Pase a zona General")
+else:
+    print("Vaya a la taquilla")</code></pre>
+
+<div class="alert alert-warn"><i class="fa-solid fa-layer-group"></i>
+<div><strong>Regla de limpieza:</strong> Evita anidar más de 3 niveles. El código se vuelve espagueti ilegible. Casi siempre puedes aplanar la lógica usando <code>and</code>:
+<pre><code># En vez de anidar:
+if tiene_ticket and es_vip:
+    print("Zona VIP")
+elif tiene_ticket:
+    print("Zona General")
+else:
+    print("Taquilla")</code></pre></div></div>
+
+<h2>3.5 Truthy y Falsy (Booleanos implícitos)</h2>
+<p>En Python, ciertos valores se evalúan como <code>False</code> automáticamente en un contexto booleano (como un <code>if</code>). Todo lo demás es <code>True</code>.</p>
+<p>Valores <strong>Falsy</strong> (se comportan como False):</p>
+<ul><li><code>0</code> (el número cero)</li><li><code>0.0</code> (cero decimal)</li><li><code>""</code> (string vacío)</li><li><code>[]</code> (lista vacía)</li><li><code>{}</code> (diccionario vacío)</li><li><code>set()</code> (set vacío)</li><li><code>None</code></li></ul>
+
+<pre><code>arreglo = []
+if not arreglo:
+    print("La lista está vacía")  # Se ejecuta porque [] es Falsy
+
+texto = ""
+if texto:
+    print("Tiene contenido")
+else:
+    print("Está vacío")  # Se ejecuta porque "" es Falsy
+
+vidas = 0
+if not vidas:
+    print("Game Over")  # Se ejecuta porque 0 es Falsy</code></pre>
+
+<h2>3.6 Casos Borde (Edge Cases) — La diferencia entre AC y WA</h2>
+<p>La diferencia entre un programador bueno y un campeón de CP está en los edge cases. Antes de enviar tu código al juez, hazte estas preguntas:</p>
+<ul>
+    <li>¿Qué pasa si <code>N = 0</code>? ¿Tu arreglo queda vacío? ¿Tu ciclo for no ejecuta nada?</li>
+    <li>¿Qué pasa si <code>N = 1</code>? ¿Tu lógica funciona con un solo elemento?</li>
+    <li>¿Qué pasa si la entrada es negativa?</li>
+    <li>¿Uso <code>&lt;</code> o <code>&lt;=</code>? Ese <code>=</code> extra es la causa del 70% de los WA.</li>
+    <li>¿Qué pasa si todos los elementos del arreglo son iguales?</li>
+    <li>¿Qué pasa si el string está vacío?</li>
+    <li>¿Qué pasa con el valor máximo permitido? ¿Mi variable se desborda?</li>
+</ul>
+
+<pre><code># Ejemplo: encontrar el máximo de un arreglo
+n = int(input())
+arr = list(map(int, input().split()))
+
+# INCORRECTO si todos son negativos:
+maximo = 0  # Si arr = [-5, -3, -1], el máximo REAL es -1, pero tu variable dice 0
+
+# CORRECTO:
+maximo = arr[0]  # Inicializa con el primer elemento real
+for num in arr:
+    if num > maximo:
+        maximo = num</code></pre>
+
+<div class="nav-bottom">
+    <a href="capitulo2.html"><i class="fa-solid fa-arrow-left"></i> Cap 2</a>
+    <a href="capitulo4.html">Cap 4: Ciclos <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</div></body></html>
